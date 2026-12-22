@@ -56,6 +56,7 @@ dialog::backdrop{background:#0009}
 .form input:not([type=checkbox]),.form select{display:block;width:100%;height:42px;margin-top:4px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:16px;font-weight:400;background:#fff}
 .form .chk{display:flex;gap:10px;align-items:center}
 .h{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+button[hidden]{display:none}
 .fld{display:block;font-size:14px;font-weight:600;margin:12px 0}.fld input{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:16px;font-weight:400}
 #dbSt{padding:10px 14px;border-radius:10px;background:var(--soft)}
 #bDb.on{background:#d3f5e3;color:#07472c;border-color:#d3f5e3}
@@ -78,7 +79,7 @@ dialog::backdrop{background:#0009}
 <body>
 <svg class="wbot" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="s2" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#02221e" flood-opacity=".22"/></filter></defs><path d="M-20 137L0 137C40 137 80 131 120 124C160 116 200 107 240 101C280 95 320 91 360 89C400 87 440 85 480 81C520 77 560 71 600 63C640 56 680 48 720 45C760 43 800 45 840 54C880 62 920 76 960 90C1000 104 1040 117 1080 124C1120 131 1160 132 1200 129C1240 127 1280 120 1320 115C1360 110 1400 107 1440 105L1460 105V460H-20Z" fill="#d2e8e3" filter="url(#s2)"/><path d="M-20 159L0 156C40 153 80 153 120 151C160 150 200 145 240 140C280 135 320 132 360 138C400 143 440 158 480 174C520 191 560 207 600 213C640 218 680 214 720 205C760 196 800 184 840 177C880 170 920 168 960 165C1000 163 1040 159 1080 151C1120 143 1160 133 1200 129C1240 125 1280 129 1320 141C1360 154 1400 173 1440 188L1460 188V460H-20Z" fill="#b3d9d1" filter="url(#s2)"/><path d="M-20 229L0 228C40 227 80 226 120 226C160 226 200 229 240 235C280 241 320 250 360 260C400 270 440 280 480 286C520 292 560 294 600 292C640 289 680 282 720 274C760 266 800 257 840 250C880 244 920 240 960 238C1000 236 1040 236 1080 235C1120 234 1160 232 1200 229C1240 226 1280 222 1320 219C1360 217 1400 217 1440 221L1460 221V460H-20Z" fill="#83c2b7" filter="url(#s2)"/><path d="M-20 343L0 347C40 355 80 358 120 355C160 353 200 346 240 341C280 335 320 331 360 329C400 327 440 326 480 323C520 321 560 315 600 309C640 302 680 295 720 293C760 291 800 294 840 302C880 310 920 322 960 332C1000 342 1040 349 1080 351C1120 352 1160 349 1200 346C1240 342 1280 339 1320 338C1360 337 1400 337 1440 335L1460 335V460H-20Z" fill="#3f9d90" filter="url(#s2)"/><path d="M-20 385L0 383C40 380 80 377 120 376C160 374 200 374 240 373C280 373 320 372 360 370C400 369 440 367 480 365C520 363 560 361 600 361C640 361 680 363 720 366C760 370 800 375 840 381C880 386 920 392 960 396C1000 400 1040 402 1080 402C1120 402 1160 400 1200 397C1240 394 1280 391 1320 388C1360 385 1400 384 1440 382L1460 382V460H-20Z" fill="#0f5f53" filter="url(#s2)"/></svg>
 <header><svg class="wtop" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="s1" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#02221e" flood-opacity=".42"/></filter></defs><path d="M-20 83L0 88C40 99 80 105 120 105C160 106 200 101 240 95C280 89 320 83 360 79C400 76 440 74 480 72C520 71 560 67 600 61C640 56 680 47 720 41C760 34 800 30 840 33C880 36 920 45 960 56C1000 67 1040 80 1080 88C1120 97 1160 100 1200 99C1240 99 1280 94 1320 91C1360 88 1400 86 1440 85L1460 85V340H-20Z" fill="#0f5f53" filter="url(#s1)"/><path d="M-20 142L0 137C40 127 80 120 120 118C160 115 200 115 240 111C280 107 320 100 360 96C400 91 440 91 480 100C520 108 560 125 600 138C640 152 680 161 720 161C760 160 800 152 840 145C880 137 920 132 960 129C1000 127 1040 126 1080 120C1120 115 1160 105 1200 97C1240 89 1280 85 1320 90C1360 96 1400 111 1440 125L1460 125V340H-20Z" fill="#14766a" filter="url(#s1)"/><path d="M-20 164L0 164C40 165 80 164 120 162C160 161 200 158 240 157C280 156 320 157 360 162C400 166 440 173 480 182C520 190 560 200 600 206C640 212 680 215 720 214C760 212 800 207 840 201C880 195 920 188 960 183C1000 179 1040 176 1080 174C1120 173 1160 172 1200 171C1240 169 1280 166 1320 162C1360 158 1400 154 1440 152L1460 152V340H-20Z" fill="#1c9083" filter="url(#s1)"/><path d="M-20 250L0 251C40 252 80 248 120 243C160 238 200 233 240 230C280 227 320 226 360 224C400 223 440 220 480 216C520 211 560 206 600 203C640 201 680 202 720 208C760 213 800 223 840 231C880 240 920 246 960 247C1000 248 1040 245 1080 242C1120 239 1160 236 1200 234C1240 233 1280 233 1320 231C1360 229 1400 224 1440 218L1460 218V340H-20Z" fill="#5bbcae" filter="url(#s1)"/><path d="M-20 258L0 257C40 256 80 255 120 255C160 255 200 254 240 253C280 252 320 251 360 249C400 248 440 247 480 247C520 247 560 249 600 253C640 256 680 261 720 266C760 271 800 275 840 278C880 281 920 281 960 280C1000 279 1040 277 1080 274C1120 271 1160 268 1200 266C1240 264 1280 262 1320 261C1360 261 1400 260 1440 259L1460 259V340H-20Z" fill="#e3f1ee" filter="url(#s1)"/></svg>
- <div class="top"><h1>Etiquetas de amostras</h1><div><button id="bDb"></button> <button id="bHist">Bateladas fechadas</button> <button id="bCfg">Configurações</button></div></div>
+ <div class="top"><h1>Etiquetas de amostras</h1><div><button id="bIn">Entrar com Google</button> <button id="bDb" hidden></button> <button id="bHist">Bateladas fechadas</button> <button id="bCfg">Configurações</button></div></div>
  <div class="scan"><label>Quem está bipando<input id="who" list="names" maxlength="40" placeholder="Nome" autocomplete="off" spellcheck="false"></label><datalist id="names"></datalist><label>Amostra<input id="scan" placeholder="Bipe aqui" autocomplete="off" spellcheck="false"></label><div id="msg" role="status">Pronto para ler.</div></div>
 <div id="pend" hidden><span></span> <button id="pSend">Enviar agora</button></div></header>
 <main>
@@ -98,11 +99,9 @@ dialog::backdrop{background:#0009}
 <dialog id="dHist"><h2>Bateladas fechadas</h2><p class="note" id="hNote"></p><label class="fld">Buscar por ID, etiqueta, nome ou batelada<input id="hFind" autocomplete="off"></label><div id="hist"></div><div class="bar"><button id="hClose">Fechar</button></div></dialog>
 <dialog id="dClose"><h2>Fechar esta batelada?</h2><p id="clTxt"></p><p><b>Depois de fechada, ela não pode ser alterada nem reaberta.</b> Só será possível reimprimir as etiquetas.</p><div class="bar"><button class="pri" id="clOk">Fechar e imprimir</button><button id="clNo">Voltar e conferir</button></div></dialog>
 <dialog id="dDb"><h2>Planilha Google</h2><p id="dbSt" role="status"></p>
-<label class="fld">ID do cliente OAuth<input id="dbCid" placeholder="termina em .apps.googleusercontent.com" autocomplete="off" spellcheck="false"></label>
-<p class="note">Origem para cadastrar no Google Cloud: <b id="dbOrg"></b></p>
-<div class="bar"><button class="pri" id="dbCon">Conectar conta Google</button><button id="dbNew">Criar planilha</button></div>
+<div class="bar"><button class="pri" id="dbNew">Criar planilha</button><button id="dbOut">Sair da conta</button></div>
 <label class="fld">Link da planilha criada por este sistema<input id="dbUrl" autocomplete="off" spellcheck="false"></label>
-<p class="note">No primeiro computador, clique em "Criar planilha". Nos outros, conecte a mesma conta e cole aqui o link dela.</p>
+<p class="note">No primeiro computador, clique em "Criar planilha". Nos outros, cole aqui o link dela.</p>
 <div class="bar"><button id="dbUse">Usar este link</button><a id="dbOpen" target="_blank" rel="noopener" hidden>Abrir planilha</a><button id="dbClose">Fechar</button></div></dialog>
 <div id="sheet"></div>
 <script>/* JsBarcode, MIT *//*! JsBarcode v3.12.3 | (c) Johan Lindell | MIT license */
@@ -2411,8 +2410,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='etiquetas-amostras-v1';
 const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,dpi:203,border:true,name:true,sound:true};
-let st={rows:[],cfg:{...DEF},hist:[],who:'',names:[],db:{cid:'',sid:''},pend:null},undo=[],canSave=true;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',names:s.names||[],db:s.db||{cid:'',sid:''},pend:s.pend||null}}catch(e){}
+let st={rows:[],cfg:{...DEF},hist:[],who:'',names:[],db:{sid:'',me:''},pend:null},undo=[],canSave=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',names:s.names||[],db:s.db||{sid:'',me:''},pend:s.pend||null}}catch(e){}
 /* dados gravados pela versão anterior */
 if(st.cfg.content==='tag')st.cfg.content='id';
 st.rows.forEach(r=>{r.q=r.q||1;r.by=r.by||r.fr.map(()=>'');r.ts=r.ts||r.fr.map(()=>r.t||0);delete r.l;delete r.n});
@@ -2507,15 +2506,19 @@ const z2=v=>String(v).padStart(2,'0'),fmt=t=>t?new Date(t).toLocaleString('pt-BR
 const stamp=t=>{if(!t)return'';const d=new Date(t);return`${d.getFullYear()}-${z2(d.getMonth()+1)}-${z2(d.getDate())} ${z2(d.getHours())}:${z2(d.getMinutes())}:${z2(d.getSeconds())}`};
 const unstamp=v=>{const m=/^(\d+)-(\d+)-(\d+) (\d+):(\d+):(\d+)$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime():0};
 let cloud=[],busy=false;
+/* só a conta do laboratório usa a planilha; aqui fica o resumo SHA-256 do e-mail, para ele não aparecer no código público */
+const CID='329875875002-ip0325uojl7elb31dqc5159lnb25abq5.apps.googleusercontent.com',LAB='abacdbf7150d59e3b702ac041dc5395ee732cfade9c35a15672588a2f034e9e4';
 const all=()=>[...cloud,...st.hist.filter(h=>!cloud.some(c=>c.b===h.b))].sort((a,b)=>b.t-a.t);
 $('bPrint').onclick=()=>{const o=items();if(!o.length||busy||st.pend)return;
  const by=$('who').value.trim();if(!by){say('Informe quem está fechando a batelada.','bad');$('who').classList.add('need');$('who').focus();return}
- if(st.db.cid&&!st.db.sid){openDb('Falta criar ou informar a planilha antes de fechar a batelada.');return}
+ if(!st.db.me){say('Entre com a conta Google do laboratório para fechar a batelada.','bad');return}
+ if(!st.db.sid){openDb('Falta criar ou informar a planilha antes de fechar a batelada.');return}
  const n=st.rows.filter(r=>r.sel).length,k=st.rows.length-n;
- $('clTxt').textContent=`${n} ${n===1?'amostra':'amostras'} e ${o.length} ${o.length===1?'etiqueta':'etiquetas'}, fechada por ${by}.`+(k?` ${k===1?'A amostra não selecionada continua':'As '+k+' amostras não selecionadas continuam'} na lista.`:'')+(st.db.cid?'':' A planilha ainda não foi configurada: o registro ficará só neste computador.');
+ $('clTxt').textContent=`${n} ${n===1?'amostra':'amostras'} e ${o.length} ${o.length===1?'etiqueta':'etiquetas'}, fechada por ${by}.`+(k?` ${k===1?'A amostra não selecionada continua':'As '+k+' amostras não selecionadas continuam'} na lista.`:'');
  $('dClose').showModal()};
 $('clNo').onclick=()=>$('dClose').close();
 $('clOk').onclick=async()=>{$('dClose').close();if(busy||st.pend)return;
+ busy=true;draw();try{await login()}catch(e){busy=false;draw();say('A batelada continua aberta. '+e.message,'bad');beep(false);return}busy=false;
  const rows=st.rows.filter(r=>r.sel);if(!rows.length)return;
  const t=Date.now(),d=new Date(t),b=`B${d.getFullYear()}${z2(d.getMonth()+1)}${z2(d.getDate())}-${z2(d.getHours())}${z2(d.getMinutes())}${z2(d.getSeconds())}-${Math.random().toString(36).slice(2,5).toUpperCase().padEnd(3,'0')}`;
  st.pend={b,t,c:$('who').value.trim(),rows:JSON.parse(JSON.stringify(rows))};
@@ -2523,10 +2526,10 @@ $('clOk').onclick=async()=>{$('dClose').close();if(busy||st.pend)return;
 async function send(){
  if(busy||!st.pend)return;const p=st.pend;busy=true;draw();
  const o=items(p.rows);
- try{if(st.db.cid){await upload(p);try{await pull()}catch(e){}}
+ try{await upload(p);try{await pull()}catch(e){}
   const done={b:p.b,t:p.t,c:p.c,o};
-  if(st.db.cid){if(!cloud.some(x=>x.b===p.b))cloud.unshift(done)}else{st.hist.unshift(done);st.hist.length=Math.min(st.hist.length,500)}
-  st.pend=null;busy=false;draw();say(`Batelada ${p.b} fechada${st.db.cid?' e gravada na planilha':''}.`,'ok');
+  if(!cloud.some(x=>x.b===p.b))cloud.unshift(done);
+  st.pend=null;busy=false;draw();say(`Batelada ${p.b} fechada e gravada na planilha.`,'ok');
  }catch(e){busy=false;draw();say('A batelada ainda não foi gravada. '+e.message,'bad');beep(false);return}
  const w=problem(o);if(w&&w!=='warn')say(w,'bad');else printLabels(o)}
 $('pSend').onclick=send;
@@ -2539,11 +2542,17 @@ const loadGsi=()=>gsi=gsi||new Promise((ok,no)=>{const e=document.createElement(
 async function login(){
  if(online())return;
  if(location.protocol==='file:')throw Error('O login do Google não funciona com o arquivo aberto direto do computador. Abra o sistema pelo endereço da internet.');
- if(!st.db.cid)throw Error('Informe o ID do cliente OAuth em "Planilha Google".');
  await loadGsi();
- await new Promise((ok,no)=>google.accounts.oauth2.initTokenClient({client_id:st.db.cid,scope:'https://www.googleapis.com/auth/drive.file',
-  callback:x=>{if(x.error||!google.accounts.oauth2.hasGrantedAllScopes(x,'https://www.googleapis.com/auth/drive.file'))return no(Error('A permissão para a planilha não foi concedida.'));tok=x.access_token;exp=Date.now()+(x.expires_in-60)*1000;ok()},
-  error_callback:x=>no(Error(x.type==='popup_failed_to_open'?'O navegador bloqueou a janela de login. Libere os pop-ups deste site.':'O login do Google foi cancelado.'))}).requestAccessToken({prompt:''}))}
+ const SC='https://www.googleapis.com/auth/drive.file',g=google.accounts.oauth2;
+ const x=await new Promise((ok,no)=>g.initTokenClient({client_id:CID,scope:SC+' https://www.googleapis.com/auth/userinfo.email',login_hint:st.db.me||undefined,callback:ok,
+  error_callback:e=>no(Error(e.type==='popup_failed_to_open'?'O navegador bloqueou a janela de login. Libere os pop-ups deste site.':'O login não foi concluído. Só a conta do laboratório tem acesso à planilha.'))}).requestAccessToken({prompt:''}));
+ if(x.error)throw Error('O login não foi concluído. Só a conta do laboratório tem acesso à planilha.');
+ let em;try{const u=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+x.access_token},signal:AbortSignal.timeout(20000)});if(!u.ok)throw 0;const j=await u.json();em=j.email_verified?String(j.email||'').toLowerCase():''}catch(e){throw Error('Não foi possível confirmar a conta Google. Tente de novo.')}
+ const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(em)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(h!==LAB){leave();try{g.revoke(x.access_token)}catch(e){}throw Error(`A conta ${em||'usada'} não tem acesso à planilha. Entre com a conta do laboratório.`)}
+ if(!g.hasGrantedAllScopes(x,SC))throw Error('Falta permitir o acesso à planilha. Entre de novo e marque a permissão do Drive.');
+ tok=x.access_token;exp=Date.now()+(x.expires_in-60)*1000;st.db.me=em;save()}
+const leave=()=>{tok='';exp=0;cloud=[];st.db.me='';save()};
 async function api(path,body){
  let x;try{x=await fetch(API+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+tok,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)})}catch(e){throw Error('Sem resposta do Google. Verifique a internet e tente de novo.')}
  if(x.ok)return x.json();
@@ -2565,16 +2574,17 @@ async function pull(){
   const k=st.cfg.frLen,id=full.slice(0,full.length-k),fr=full.slice(full.length-k),g=m.get(b).rows;if(!g.has(id))g.set(id,{id,fr:[],by:[],t:unstamp(ts),q:0});const r=g.get(id);r.fr.push(fr);r.by.push(by);r.q+=Number(q)||0}
  cloud=[...m.values()].map(x=>({b:x.b,t:x.t,c:x.c,o:items([...x.rows.values()])})).filter(x=>x.o.length)}
 const dbSay=t=>$('dbSt').textContent=t;
-function dbDraw(){const c=st.db.cid,on=online();$('bDb').textContent=!c?'Conectar planilha':on&&st.db.sid?'Planilha conectada':'Reconectar planilha';$('bDb').className=on&&st.db.sid?'on':c?'offl':'';
+function dbDraw(){const me=!!st.db.me,on=me&&online()&&st.db.sid;$('bIn').hidden=me;$('bDb').hidden=!me;$('bDb').textContent=!st.db.sid?'Conectar planilha':on?'Planilha conectada':'Reconectar planilha';$('bDb').className=on?'on':'offl';
  const a=$('dbOpen');a.hidden=!st.db.sid;a.href='https://docs.google.com/spreadsheets/d/'+encodeURIComponent(st.db.sid)+'/edit'}
-function openDb(t){$('dbCid').value=st.db.cid;$('dbUrl').value=st.db.sid?'https://docs.google.com/spreadsheets/d/'+st.db.sid:'';$('dbOrg').textContent=location.protocol==='file:'?'ainda não há, porque o arquivo está aberto direto do computador':location.origin;
- dbSay(t||(online()?(st.db.sid?'Conectado. As bateladas fechadas são gravadas na planilha.':'Conta conectada. Agora crie a planilha ou cole o link.'):'Não conectado.'));dbDraw();if(!$('dDb').open)$('dDb').showModal()}
-const dbDo=f=>async()=>{const v=$('dbCid').value.trim();if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(v)){dbSay('O ID do cliente deve terminar em .apps.googleusercontent.com.');return}
- if(v!==st.db.cid){st.db.cid=v;tok='';save()}dbSay('Aguarde...');try{await login();dbSay(await f())}catch(e){dbSay(e.message)}dbDraw();draw()};
+function openDb(t){$('dbUrl').value=st.db.sid?'https://docs.google.com/spreadsheets/d/'+st.db.sid:'';
+ dbSay(t||(online()?(st.db.sid?'Conectado. As bateladas fechadas são gravadas na planilha.':'Conta do laboratório confirmada. Agora crie a planilha ou cole o link.'):'Conta do laboratório lembrada, mas desconectada.'));dbDraw();if(!$('dDb').open)$('dDb').showModal()}
+const dbDo=f=>async()=>{dbSay('Aguarde...');try{await login();dbSay(await f())}catch(e){dbSay(e.message);if(!st.db.me){$('dDb').close();say(e.message,'bad')}}dbDraw();draw()};
 const linked=async()=>{await pull();return`Conectado. ${cloud.length} ${cloud.length===1?'batelada fechada':'bateladas fechadas'} na planilha.`};
-$('bDb').onclick=async()=>{if(!st.db.cid||!st.db.sid||online())return openDb();
- say('Conectando à planilha...');try{await login();say(await linked(),'ok')}catch(e){openDb(e.message)}draw();$('scan').focus()};$('dbClose').onclick=()=>$('dDb').close();
-$('dbCon').onclick=dbDo(()=>st.db.sid?linked():'Conta conectada. Agora crie a planilha ou cole o link.');
+const enter=async()=>{say('Aguardando o login do Google...');
+ try{await login();if(st.db.sid)say(await linked(),'ok');else{say('Conta do laboratório confirmada. Clique em "Conectar planilha".','ok')}}catch(e){say(e.message,'bad');beep(false)}draw();$('scan').focus()};
+$('bIn').onclick=enter;$('bDb').onclick=()=>!st.db.sid||online()?openDb():enter();
+$('dbOut').onclick=()=>{leave();$('dDb').close();say('Você saiu da conta neste computador.');draw()};
+$('dbClose').onclick=()=>$('dDb').close();
 $('dbNew').onclick=dbDo(async()=>{if(st.db.sid)return'Já existe uma planilha em uso. Para trocar, cole outro link.';
  const x=await api('',{properties:{title:'Etiquetas de amostras - base de dados',locale:'pt_BR'},sheets:[{properties:{sheetId:0,title:TAB,gridProperties:{frozenRowCount:1,columnCount:8}},data:[{startRow:0,startColumn:0,rowData:[{values:COLS.map(c=>({userEnteredValue:{stringValue:c},userEnteredFormat:{textFormat:{bold:true}}}))}]}],protectedRanges:[{range:{sheetId:0},description:'Bateladas fechadas: não alterar',warningOnly:true}]}]});
  st.db.sid=x.spreadsheetId;save();$('dbUrl').value='https://docs.google.com/spreadsheets/d/'+x.spreadsheetId;return'Planilha criada no Drive da conta conectada. Guarde o link para usar nos outros computadores.'});
@@ -2626,7 +2636,7 @@ function hist(){
  $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;return`<div class="h"><div><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta':'etiquetas'}.</span></div><div><button data-p="${esc(b.b||b.t)}">Reimprimir</button> <button data-c="${esc(b.b||b.t)}">Baixar CSV</button></div></div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
  if(L.length>100)$('hist').insertAdjacentHTML('beforeend','<p class="note">Mostrando as 100 mais recentes. Use a busca para achar as outras.</p>')}
 $('bHist').onclick=async()=>{$('hFind').value='';hist();$('dHist').showModal();const N=t=>$('hNote').textContent=t;
- if(!st.db.sid){N('Guardadas só neste computador, até conectar a planilha.');return}
+ if(!st.db.me||!st.db.sid){N('Entre com a conta do laboratório para ver as bateladas da planilha.');return}
  N('Buscando na planilha...');try{await pull();N('Lista atualizada com a planilha.')}catch(e){N('Lista não atualizada. '+e.message)}hist();dbDraw()};
 $('hClose').onclick=()=>$('dHist').close();$('hFind').oninput=hist;
 $('hist').addEventListener('click',e=>{const d=e.target.dataset,b=all().find(x=>String(x.b||x.t)===(d.p??d.c));if(!b)return;
