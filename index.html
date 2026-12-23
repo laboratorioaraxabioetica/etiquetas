@@ -66,6 +66,9 @@ h3{font-size:16px;margin:18px 0 0}
 .hb{flex:1 1 260px;min-height:0;padding:8px;border:0;background:none;text-align:left;display:flex;gap:10px;align-items:center}
 .hb::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--main);border-bottom:2px solid var(--main);transform:rotate(-45deg);transition:transform .15s}
 .hb[aria-expanded=true]::before{transform:rotate(45deg)}
+.pap{flex:1 0 100%;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center}.pap select{flex:1;height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-size:16px;font-weight:400}
+.grid{display:grid;gap:3px 8px;max-width:420px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 3px 10px #0b4f4526}.grid button{min-height:15px;height:15px;padding:0;border-radius:3px;border:1px solid #9db4ae}.grid .us{background:repeating-linear-gradient(45deg,#d5dcda 0 3px,#fff 3px 6px);border-color:#cfd9d6}.grid .go{background:var(--main);border-color:var(--main)}
+#dClose>.bar,#dPos>.bar{position:sticky;bottom:-24px;background:#fff;padding:12px 0 20px;margin:0 0 -20px}
 #dHist{width:min(860px,94vw)}
 .det{flex:1 0 100%;background:var(--soft);border-radius:12px;padding:12px 14px}.dt{max-height:320px;overflow:auto}.det .bar{margin:0 0 6px}.det .note{margin:0 0 6px}.det .err{color:var(--acc);font-weight:600}.det .num{background:#fff}
 .det td{font-variant-numeric:tabular-nums}.det th{position:sticky;top:0;z-index:1;background:var(--soft)}
@@ -102,13 +105,15 @@ h3{font-size:16px;margin:18px 0 0}
 <section id="prev">
  <div class="count" id="count"></div><div class="note" id="sub"></div><div id="alert"></div>
  <div class="bar"><div class="seg"><button id="tBar">Código de barras</button><button id="tQr">QR Code</button></div>
+ <label class="pap">Papel <select id="paper"></select></label>
  <button class="pri" id="bPrint">Fechar batelada e imprimir</button></div>
  <div id="labels"></div><p class="note" id="more"></p>
 </section>
 </main>
-<dialog id="dCfg"><h2>Configurações</h2><div id="cMet" hidden><h3>Métodos</h3><p class="note">Valem para todos os computadores e são salvos na hora. Remover um método não altera as bateladas já fechadas.</p><div class="mets" id="mets"></div><form class="addm" id="mF"><label class="fld">Novo método<input id="mNew" maxlength="30" autocomplete="off"></label><button id="mAdd">Adicionar</button></form><p class="note" id="mSt" role="status"></p></div><p class="note"><b>Etiqueta e leitura</b>, só neste computador:</p><div class="form" id="form"></div><p class="note">Na janela de impressão, use escala 100% e margens "Nenhuma" ou "Padrão". O tamanho do papel na impressora deve ser igual ao daqui.</p><div class="bar"><button class="pri" id="cSave">Salvar</button><button id="cCancel">Cancelar</button><button id="cReset" class="link">Voltar ao padrão</button></div></dialog>
+<dialog id="dCfg"><h2>Configurações</h2><div id="cMet" hidden><h3>Métodos</h3><p class="note">Valem para todos os computadores e são salvos na hora. Remover um método não altera as bateladas já fechadas.</p><div class="mets" id="mets"></div><form class="addm" id="mF"><label class="fld">Novo método<input id="mNew" maxlength="30" autocomplete="off"></label><button id="mAdd">Adicionar</button></form><p class="note" id="mSt" role="status"></p></div><p class="note"><b>Etiqueta e leitura</b>, só neste computador:</p><div class="form" id="form"></div><p class="note">Na janela de impressão, use escala 100% e margens "Nenhuma" ou "Padrão". O tamanho do papel na impressora deve ser igual ao daqui.</p><div class="bar"><button class="pri" id="cSave">Salvar</button><button id="cCancel">Cancelar</button><button id="cTest">Salvar e imprimir folha de teste</button><button id="cReset" class="link">Voltar ao padrão</button></div></dialog>
 <dialog id="dHist"><h2>Bateladas fechadas</h2><p class="note" id="hNote"></p><label class="fld">Buscar por ID, etiqueta, método, nome ou batelada<input id="hFind" autocomplete="off"></label><div id="hist"></div><div class="bar"><button id="hClose">Fechar</button></div></dialog>
-<dialog id="dClose"><h2>Fechar esta batelada?</h2><p id="clTxt"></p><p><b>Depois de fechada, ela não pode ser alterada nem reaberta.</b> Só será possível reimprimir as etiquetas.</p><div class="bar"><button class="pri" id="clOk">Fechar e imprimir</button><button id="clNo">Voltar e conferir</button></div></dialog>
+<dialog id="dClose"><h2>Fechar esta batelada?</h2><p id="clTxt"></p><p><b>Depois de fechada, ela não pode ser alterada nem reaberta.</b> Só será possível reimprimir as etiquetas.</p><div id="clPos"></div><div class="bar"><button class="pri" id="clOk">Fechar e imprimir</button><button id="clNo">Voltar e conferir</button></div></dialog>
+<dialog id="dPos"><h2>Imprimir na folha</h2><p id="pTxt"></p><div id="pPos"></div><div class="bar"><button class="pri" id="pOk">Imprimir</button><button id="pNo">Voltar</button></div></dialog>
 <dialog id="dIn"><h2 id="inT">Entrar</h2><p id="inSt" role="status" hidden></p>
 <form id="inF"><label class="fld">PIN da equipe<input id="inPin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
 <div class="bar"><button class="pri" id="inOk" type="submit">Entrar com o PIN</button></div>
@@ -2427,12 +2432,17 @@ var qrcode = function() {
 </script>
 <script>
 {
+/* papéis: medidas em mm. 6187 é o formato Carta com 80 etiquetas (igual ao Avery 5167) */
+const PAPER={rolo:'Rolo (impressora térmica)',max6187:'Folha Carta, 80 etiquetas (Maxprint 6187)',a4:'Folha A4, outras medidas'},PSHORT={rolo:'em rolo',max6187:'folha Carta com 80',a4:'folha A4'},PAGE={a4:[210,297],max6187:[215.9,279.4]};
+const PRE={rolo:{w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,ox:0,oy:0,dpi:203,border:true},a4:{w:33,h:21,cols:5,gapX:2,gapY:2,mx:10,my:10,ox:0,oy:0,dpi:600,border:true},max6187:{w:44.45,h:12.7,cols:4,gapX:7.62,gapY:0,mx:7.62,my:12.7,ox:0,oy:0,dpi:600,border:false}},DIM=Object.keys(PRE.rolo);
+const dims=c=>Object.fromEntries(DIM.map(k=>[k,c[k]]));
+const dimsFor=(c,p)=>{const o=p===c.paper?dims(c):c.prof[p]||{};return p==='max6187'?{...PRE[p],...Object.fromEntries(['ox','oy','dpi','border'].filter(k=>o[k]!==undefined).map(k=>[k,o[k]]))}:{...PRE[p],...o}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='etiquetas-amostras-v1';
-const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,dpi:203,border:true,name:true,metLabel:false,dateLabel:false,sound:true};
+const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,ox:0,oy:0,dpi:203,border:true,name:true,metLabel:false,dateLabel:false,sound:true,prof:{}};
 let st={rows:[],cfg:{...DEF},hist:[],who:'',met:'',mets:[],names:[],db:{ses:'',papel:'',url:'',temPin:false},pend:null},undo=[],canSave=true;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',met:s.met||'',mets:s.mets||[],names:s.names||[],db:s.db&&s.db.ses!==undefined?s.db:{ses:'',papel:'',url:'',temPin:false},pend:s.pend||null}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',met:s.met||'',mets:s.mets||[],next:s.next||{},names:s.names||[],db:s.db&&s.db.ses!==undefined?s.db:{ses:'',papel:'',url:'',temPin:false},pend:s.pend||null}}catch(e){}
 /* dados gravados pela versão anterior */
 if(st.cfg.content==='tag')st.cfg.content='id';
 st.rows.forEach(r=>{r.q=r.q||1;r.m=r.m||'';r.by=r.by||r.fr.map(()=>'');r.ts=r.ts||r.fr.map(()=>r.t||0);delete r.l;delete r.n});
@@ -2496,18 +2506,20 @@ function geo(t){const c=st.cfg,dot=25.4/c.dpi;
  const q=matrix('qr',t),d=Math.floor(Math.min(c.h-.6,c.w*.6)/(q.length+8)/dot+1e-6);return{m:q,u:d*dot,d}}
 function svg(x,pos){
  const c=st.cfg,{w:W,h:H}=c,g=geo(payload(x)),id=shown(x.id),ex=[c.name&&x.by?short(x.by):'',c.metLabel&&x.m?x.m:'',c.dateLabel&&x.t?z2(new Date(x.t).getDate())+'/'+z2(new Date(x.t).getMonth()+1):''].filter(Boolean),nm=ex.join(' · '),dot=25.4/c.dpi;
- const snap=v=>Math.round(v/dot)*dot;let b='',tx='';
- const T=(s,X,Y,f,w,cl)=>`<text x="${R(X)}" y="${R(Y)}" font-size="${R(f)}" font-weight="${w}" fill="${cl}" text-anchor="middle">${esc(s)}</text>`;
+ const snap=v=>Math.round(v/dot)*dot,wide=W/H>2.6;let b='',tx='';
+ const T=(s,X,Y,f,w,cl,an='middle')=>`<text x="${R(X)}" y="${R(Y)}" font-size="${R(f)}" font-weight="${w}" fill="${cl}" text-anchor="${an}">${esc(s)}</text>`;
  if(g.d>0){
-  if(c.code==='bar'){const L=snap((W-g.m.length*g.u)/2),y=snap(H*.09),h=H*(nm?.46:.56);
+  if(c.code==='bar'){const L=snap((W-g.m.length*g.u)/2),y=snap(H*.1),h=H*(wide?.54:nm?.46:.56);
    b=runs(g.m,(i,n)=>`M${R(L+i*g.u)} ${R(y)}h${R(n*g.u)}v${R(h)}h${R(-n*g.u)}z`);
-   tx=T(id,W/2,H*(nm?.745:.87),Math.min(H*.2,W*.9/(id.length*.6)),700,'#000')+(nm?T(nm,W/2,H*.92,Math.min(H*.13,W*.9/(nm.length*.6)),400,'#000'):'')}
+   if(wide){const f=H*.23,e=1.8,iw=id.length*.57*f;tx=nm?T(id,e,H*.89,f,700,'#000','start')+T(nm,W-e,H*.88,Math.min(H*.175,(W-2*e-iw-1.2)/(nm.length*.55)),400,'#000','end'):T(id,W/2,H*.89,f,700,'#000')}
+   else tx=T(id,W/2,H*(nm?.745:.87),Math.min(H*.2,W*.9/(id.length*.6)),700,'#000')+(nm?T(nm,W/2,H*.92,Math.min(H*.13,W*.9/(nm.length*.6)),400,'#000'):'')}
   else{const n=g.m.length,s=(n+8)*g.u,L=snap(.2)+4*g.u,y=snap((H-s)/2)+4*g.u;
    g.m.forEach((r,j)=>b+=runs(r,(i,k)=>`M${R(L+i*g.u)} ${R(y+j*g.u)}h${R(k*g.u)}v${R(g.u)}h${R(-k*g.u)}z`));
    const a=W-s-1,X=s+a/2;
+   if(wide)tx=T(id,X,H*(nm?.5:.61),Math.min(H*.32,a*.96/(id.length*.6)),700,'#000')+(nm?T(nm,X,H*.79,Math.min(H*.19,a*.94/(nm.length*.55)),400,'#000'):'');else{
    /* no QR sobra pouca largura: cada informação ganha a sua linha */
    const k=ex.length,top=[.57,.5,.42,.34][k],st2=[0,.2,.18,.165][k];
-   tx=T(id,X,H*top,Math.min(H*.22,a*.96/(id.length*.6)),700,'#000')+ex.map((e,i)=>T(e,X,H*(top+st2*(i+1)+.01),Math.min(H*.14,a*.96/(e.length*.58)),400,'#000')).join('')}
+   tx=T(id,X,H*top,Math.min(H*.22,a*.96/(id.length*.6)),700,'#000')+ex.map((e,i)=>T(e,X,H*(top+st2*(i+1)+.01),Math.min(H*.14,a*.96/(e.length*.58)),400,'#000')).join('')}}
  }
  const bd=c.border?`<rect x=".2" y=".2" width="${R(W-.4)}" height="${R(H-.4)}" rx=".9" fill="none" stroke="#000" stroke-width=".25"/>`:'';
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" ${pos||''} font-family="Arial,Helvetica,sans-serif">${bd}<path d="${b}" fill="#000" shape-rendering="crispEdges"/>${tx}</svg>`}
@@ -2517,17 +2529,32 @@ function items(rows=st.rows.filter(r=>r.sel)){
  return o}
 
 /* ---------- impressão ---------- */
-const perA4=()=>Math.max(0,Math.floor((297-2*st.cfg.my+st.cfg.gapY+1e-6)/(st.cfg.h+st.cfg.gapY)));
+const page=()=>PAGE[st.cfg.paper],perA4=()=>Math.max(0,Math.floor((page()[1]-2*st.cfg.my+st.cfg.gapY+1e-6)/(st.cfg.h+st.cfg.gapY))),perPage=()=>page()?perA4()*st.cfg.cols:0;
 const width=()=>2*st.cfg.mx+st.cfg.cols*st.cfg.w+(st.cfg.cols-1)*st.cfg.gapX;
 function problem(o){const c=st.cfg;
- if(c.paper==='a4'&&(width()>210.01||perA4()<1))return'As etiquetas não cabem na folha A4. Ajuste as medidas em Configurações.';
+ if(page()&&(width()>page()[0]+.01||perA4()<1))return'As etiquetas não cabem na folha. Ajuste as medidas em Configurações.';
  const g=o.map(x=>geo(payload(x))).reduce((m,x)=>!m||x.u<m.u?x:m,null);
  if(g&&g.d<1)return'O código não cabe nesta etiqueta. Aumente a etiqueta ou use QR Code.';
  if(g&&g.u<.18)return'warn';return''}
-function printLabels(o){
- const c=st.cfg,a4=c.paper==='a4',rows=a4?perA4():1,per=rows*c.cols,pw=a4?210:width(),ph=a4?297:c.h;let h='';
- for(let i=0;i<o.length;i+=per)h+=`<div class="pg" style="width:${pw}mm;height:${R(ph-.1)}mm">`+o.slice(i,i+per).map((x,k)=>svg(x,`style="left:${R(c.mx+(k%c.cols)*(c.w+c.gapX))}mm;top:${R(a4?c.my+Math.floor(k/c.cols)*(c.h+c.gapY):0)}mm;width:${c.w}mm;height:${c.h}mm"`)).join('')+'</div>';
+function printLabels(o,start=0){
+ const c=st.cfg,pg=page(),per=pg?perPage():c.cols,pw=pg?pg[0]:width(),ph=pg?pg[1]:c.h,ox=pg?c.ox:0,oy=pg?c.oy:0;let h='';
+ if(pg&&!o[0].test){st.next={...st.next,[c.paper]:(start+o.length)%per};queueMicrotask(save)}
+ const L=[...Array(pg?start:0).fill(null),...o];
+ for(let i=0;i<L.length;i+=per)h+=`<div class="pg" style="width:${pw}mm;height:${R(ph-.1)}mm">`+L.slice(i,i+per).map((x,k)=>{if(!x)return'';const p=`style="left:${R(c.mx+ox+(k%c.cols)*(c.w+c.gapX))}mm;top:${R(pg?c.my+oy+Math.floor(k/c.cols)*(c.h+c.gapY):0)}mm;width:${c.w}mm;height:${c.h}mm"`;return x.test?`<svg viewBox="0 0 ${c.w} ${c.h}" ${p} font-family="Arial,sans-serif"><rect x=".1" y=".1" width="${R(c.w-.2)}" height="${R(c.h-.2)}" fill="none" stroke="#000" stroke-width=".2"/><text x="${c.w/2}" y="${R(c.h*.62)}" font-size="${R(Math.min(4,c.h*.3))}" text-anchor="middle" fill="#666">${x.test}</text></svg>`:svg(x,p)}).join('')+'</div>';
  $('sheet').innerHTML=h;$('pagecss').textContent=`@page{size:${R(pw)}mm ${R(ph)}mm;margin:0}`;window.print()}
+
+/* ---------- posição inicial na folha ---------- */
+let pos=0;
+const posStart=()=>{pos=Math.min((st.next||{})[st.cfg.paper]||0,Math.max(0,perPage()-1))};
+function posDraw(id,n){
+ const el=$(id),c=st.cfg,per=perPage();el.hidden=!per;if(!per){el.innerHTML='';return}
+ const sh=Math.ceil((pos+n)/per),end=pos+n;
+ el.innerHTML=`<h3>Onde começar na folha</h3><p class="note">Clique na primeira etiqueta livre. ${pos?`Começa na linha ${Math.floor(pos/c.cols)+1}, coluna ${pos%c.cols+1}.`:'Começa no início de uma folha nova.'} ${sh===1?'Usa 1 folha.':`Usa ${sh} folhas; coloque folhas novas depois da primeira.`}</p><div class="grid" style="grid-template-columns:repeat(${c.cols},1fr)">${Array.from({length:per},(_,i)=>`<button type="button" data-i="${i}" class="${i<pos?'us':i<end?'go':''}" aria-label="Linha ${Math.floor(i/c.cols)+1}, coluna ${i%c.cols+1}"></button>`).join('')}</div><div class="bar"><button type="button" data-i="0">Folha nova</button></div><p class="note">Na janela de impressão: papel ${c.paper==='max6187'?'Carta':'A4'}, escala 100% e margens "Nenhuma" ou "Padrão".</p>`;
+ el.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;pos=+b.dataset.i;posDraw(id,n);el.querySelector(`.grid [data-i="${pos}"]`)?.focus({preventScroll:true})}}
+let posGo=null;
+const askPos=(o,go)=>{if(!page())return go(0);posStart();posDraw('pPos',o.length);$('pTxt').textContent=o.length===1?'1 etiqueta para imprimir.':o.length+' etiquetas para imprimir.';posGo=go;$('dPos').showModal()};
+$('pOk').onclick=()=>{$('dPos').close();posGo&&posGo(pos)};$('pNo').onclick=()=>$('dPos').close();
+const setPaper=p=>{const c=st.cfg,d=dimsFor(c,p);c.prof={...c.prof,[c.paper]:dims(c)};Object.assign(c,d);c.paper=p};
 
 /* ---------- fechamento: uma batelada fechada nunca volta para a lista ---------- */
 const z2=v=>String(v).padStart(2,'0'),fmt=t=>t?new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'sem data';
@@ -2541,7 +2568,7 @@ $('bPrint').onclick=()=>{const o=items();if(!o.length||busy||st.pend)return;
  if(!st.db.ses){openIn('Entre para fechar a batelada.');return}
  const n=st.rows.filter(r=>r.sel).length,k=st.rows.length-n;
  $('clTxt').textContent=`${n} ${n===1?'amostra':'amostras'} e ${o.length} ${o.length===1?'etiqueta':'etiquetas'}, fechada por ${by}.`+(k?` ${k===1?'A amostra não selecionada continua':'As '+k+' amostras não selecionadas continuam'} na lista.`:'');
- $('dClose').showModal()};
+ posStart();posDraw('clPos',o.length);$('dClose').showModal()};
 $('clNo').onclick=()=>$('dClose').close();
 $('clOk').onclick=async()=>{$('dClose').close();if(busy||st.pend)return;
  const rows=st.rows.filter(r=>r.sel);if(!rows.length)return;
@@ -2556,7 +2583,7 @@ async function send(){
   if(!cloud.some(x=>x.b===p.b))cloud.unshift(done);
   st.pend=null;busy=false;draw();say(`Batelada ${p.b} fechada e gravada na planilha.`,'ok');
  }catch(e){busy=false;draw();say('A batelada ainda não foi gravada. '+e.message,'bad');beep(false);if(!st.db.ses)openIn(e.message);return}
- const w=problem(o);if(w&&w!=='warn')say(w,'bad');else printLabels(o)}
+ const w=problem(o);if(w&&w!=='warn')say(w,'bad');else printLabels(o,Math.min(pos,Math.max(0,perPage()-1)))}
 $('pSend').onclick=send;
 
 /* ---------- serviço no Apps Script: é ele que grava na planilha ---------- */
@@ -2610,7 +2637,7 @@ function draw(){
  if($('bEx'))$('bEx').onclick=()=>{if(!$('who').value.trim())$('who').value='Teste';if(!$('met').value&&st.mets.length)$('met').value=st.mets[0];if(!$('met').value){openIn('Entre para carregar os métodos.');return}['012370540001','012370550001','012370550002','012370610001','012370720001'].forEach(read);say('Exemplo carregado. Use "Limpar lista" antes de começar de verdade.','warn')};
  const o=items(),c=st.cfg,p=problem(o);
  $('count').textContent=o.length+(o.length===1?' etiqueta':' etiquetas');
- $('sub').textContent=`${rs.filter(r=>r.sel).length} de ${rs.length} amostras selecionadas. Etiqueta de ${c.w} x ${c.h} mm, ${c.cols} por linha, ${c.paper==='a4'?'folha A4':'em rolo'}.`;
+ $('sub').textContent=`${rs.filter(r=>r.sel).length} de ${rs.length} amostras selecionadas. Etiqueta de ${String(c.w).replace('.',',')} x ${String(c.h).replace('.',',')} mm, ${c.cols} por linha, ${PSHORT[c.paper]}.`;$('paper').value=c.paper;
  $('alert').textContent=[p==='warn'?'Código muito fino para esta etiqueta: teste a leitura ou use QR Code.':p,canSave?'':'Este navegador não está guardando os dados. Não feche a página antes de imprimir.'].filter(Boolean).join(' ');
  $('bPrint').disabled=!o.length||busy||!!st.pend||(p&&p!=='warn');
  $('tBar').setAttribute('aria-pressed',c.code==='bar');$('tQr').setAttribute('aria-pressed',c.code==='qr');
@@ -2628,15 +2655,20 @@ const act=(id,f)=>$(id).onclick=()=>{mark();f();draw();$('scan').focus()};
 act('bAll',()=>st.rows.forEach(r=>r.sel=true));act('bNone',()=>st.rows.forEach(r=>r.sel=false));
 act('bClear',()=>{st.rows=[];say('Lista limpa. Se foi sem querer, clique em Desfazer.')});
 $('bUndo').onclick=()=>{if(undo.length)st.rows=JSON.parse(undo.pop());say('Última ação desfeita.');draw();$('scan').focus()};
+$('paper').innerHTML=Object.entries(PAPER).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('paper').onchange=e=>{setPaper(e.target.value);draw()};
 $('tBar').onclick=()=>{st.cfg.code='bar';draw()};$('tQr').onclick=()=>{st.cfg.code='qr';draw()};
 
 /* ---------- configurações ---------- */
-const F=[['content','O que o código contém',{id:'Só o ID',full:'Número completo da etiqueta'}],['paper','Papel',{rolo:'Rolo (impressora térmica)',a4:'Folha A4'}],['w','Largura da etiqueta (mm)',10,200],['h','Altura da etiqueta (mm)',8,280],['cols','Etiquetas por linha',1,12],['gapX','Espaço entre colunas (mm)',0,50],['gapY','Espaço entre linhas, só A4 (mm)',0,50],['mx','Margem lateral (mm)',0,60],['my','Margem superior, só A4 (mm)',0,60],['dpi','Resolução da impressora',{203:'203 dpi',300:'300 dpi',600:'600 dpi'}],['idLen','Caracteres do ID no bip',1,30],['frLen','Caracteres do frasco no bip',0,20],['strip','Tirar zeros à esquerda do ID'],['border','Imprimir a borda'],['name','Imprimir quem bipou na etiqueta'],['metLabel','Imprimir o método na etiqueta'],['dateLabel','Imprimir a data do bip na etiqueta (dd/mm)'],['sound','Som ao bipar']];
+const F=[['content','O que o código contém',{id:'Só o ID',full:'Número completo da etiqueta'}],['paper','Papel',PAPER],['w','Largura da etiqueta (mm)',10,200],['h','Altura da etiqueta (mm)',8,280],['cols','Etiquetas por linha',1,12],['gapX','Espaço entre colunas (mm)',0,50],['gapY','Espaço entre linhas, só folha (mm)',0,50],['mx','Margem lateral (mm)',0,60],['my','Margem superior, só folha (mm)',0,60],['ox','Ajuste para a direita (mm)',-15,15],['oy','Ajuste para baixo (mm)',-15,15],['dpi','Resolução da impressora',{203:'203 dpi',300:'300 dpi',600:'600 dpi'}],['idLen','Caracteres do ID no bip',1,30],['frLen','Caracteres do frasco no bip',0,20],['strip','Tirar zeros à esquerda do ID'],['border','Imprimir a borda'],['name','Imprimir quem bipou na etiqueta'],['metLabel','Imprimir o método na etiqueta'],['dateLabel','Imprimir a data do bip na etiqueta (dd/mm)'],['sound','Som ao bipar']];
 function form(c){$('form').innerHTML=F.map(([k,t,a,b])=>typeof DEF[k]==='boolean'?`<label class="chk"><input type="checkbox" id="c_${k}" ${c[k]?'checked':''}>${t}</label>`:`<label>${t}${typeof a==='object'?`<select id="c_${k}">${Object.entries(a).map(([v,s])=>`<option value="${v}" ${String(c[k])===v?'selected':''}>${s}</option>`).join('')}</select>`:`<input id="c_${k}" value="${esc(String(c[k]).replace('.',','))}">`}</label>`).join('')}
-$('bCfg').onclick=()=>{form(st.cfg);metsDraw();$('mSt').textContent='';$('dCfg').showModal()};$('cCancel').onclick=()=>$('dCfg').close();$('cReset').onclick=()=>form(DEF);
-$('cSave').onclick=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c_'+k);
-  if(typeof DEF[k]==='boolean')n[k]=e.checked;else if(typeof DEF[k]==='number'){const v=Number(e.value.replace(',','.'));const int=['cols','idLen','frLen'].includes(k);if(!e.value.trim()||!isFinite(v)||(typeof a==='number'&&(v<a||v>b))||(int&&v%1)){e.setCustomValidity(`Use um ${int?'número inteiro':'valor'} de ${a} a ${b}.`);e.reportValidity();e.oninput=()=>e.setCustomValidity('');return}n[k]=v}else n[k]=e.value}
- st.cfg=n;$('dCfg').close();draw()};
+const fshow=()=>{const p=$('c_paper').value,h={rolo:['gapY','my','ox','oy'],a4:[],max6187:['w','h','cols','gapX','gapY','mx','my']}[p];DIM.forEach(k=>{$('c_'+k).closest('label').hidden=h.includes(k)});$('cTest').hidden=p==='rolo'};
+$('form').addEventListener('change',e=>{if(e.target.id!=='c_paper')return;const d=dimsFor(st.cfg,e.target.value);DIM.forEach(k=>{const el=$('c_'+k);typeof d[k]==='boolean'?el.checked=d[k]:el.value=k==='dpi'?d[k]:String(d[k]).replace('.',',')});fshow()});
+$('bCfg').onclick=()=>{form(st.cfg);fshow();metsDraw();$('mSt').textContent='';$('dCfg').showModal()};$('cCancel').onclick=()=>$('dCfg').close();$('cReset').onclick=()=>{form(DEF);fshow()};
+const cfgSave=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c_'+k);
+  if(typeof DEF[k]==='boolean')n[k]=e.checked;else if(typeof DEF[k]==='number'){const v=Number(e.value.replace(',','.'));const int=['cols','idLen','frLen'].includes(k);if(!e.value.trim()||!isFinite(v)||(typeof a==='number'&&(v<a||v>b))||(int&&v%1)){e.setCustomValidity(`Use um ${int?'número inteiro':'valor'} de ${a} a ${b}.`);e.reportValidity();e.oninput=()=>e.setCustomValidity('');return false}n[k]=v}else n[k]=e.value}
+ if(n.paper!==st.cfg.paper)n.prof={...n.prof,[st.cfg.paper]:dims(st.cfg)};st.cfg=n;draw();return true};
+$('cSave').onclick=()=>{if(cfgSave())$('dCfg').close()};
+$('cTest').onclick=()=>{if(!cfgSave())return;const p=problem([]);if(p){$('dCfg').close();say(p,'bad');return}printLabels(Array.from({length:perPage()},(_,i)=>({test:i+1})))};
 
 /* ---------- histórico ---------- */
 const openB=new Set();
@@ -2650,7 +2682,7 @@ function groups(b){
 const pick=b=>{const S=selB.get(keyB(b))||new Map();return groups(b).flatMap(g=>{const c=S.get(g.y);return c&&c.on?Array(c.q).fill(g.x):[]})};
 const withCode=(c,f)=>{const a=st.cfg.code;st.cfg.code=c;try{return f()}finally{st.cfg.code=a}};
 function sumB(b){
- const o=pick(b),n=o.length,c=st.cfg,p=n?withCode(codeB,()=>problem(o)):'',per=c.paper==='a4'?0:c.cols,z=per&&n%per?per-n%per:0;
+ const o=pick(b),n=o.length,c=st.cfg,p=n?withCode(codeB,()=>problem(o)):'',per=page()?0:c.cols,z=per&&n%per?per-n%per:0;
  return{n,p,t:!n?'Marque os IDs que quer reimprimir.':p&&p!=='warn'?p:(p==='warn'?'Código muito fino para esta etiqueta: teste a leitura ou use QR Code. ':'')+(z?`A fileira tem ${per} etiquetas: ${z===1?'1 vai':z+' vão'} sair em branco.`:'')}}
 function sumDraw(el,b){const s=sumB(b),bt=el.querySelector('[data-p]'),t=el.querySelector('.st');bt.disabled=!s.n||(s.p&&s.p!=='warn');bt.textContent=s.n?`Reimprimir ${s.n} ${s.n===1?'etiqueta':'etiquetas'}`:'Reimprimir';t.textContent=s.t;t.classList.toggle('err',!!s.p);
  const G=groups(b),S=selB.get(keyB(b))||new Map(),on=G.filter(g=>S.get(g.y)?.on).length,a=el.querySelector('[data-all]');a.checked=on===G.length;a.indeterminate=on>0&&on<G.length}
@@ -2675,7 +2707,7 @@ $('hist').addEventListener('change',e=>{const el=e.target.closest('.det');if(!el
 $('hist').addEventListener('click',e=>{const hb=e.target.closest('[data-o]');if(hb){const k=hb.dataset.o;openB.has(k)?openB.delete(k):openB.add(k);hist();[...$('hist').querySelectorAll('[data-o]')].find(x=>x.dataset.o===k)?.focus();return}
  const d=e.target.dataset,el=e.target.closest('.det');
  if(d.k){codeB=d.k;$('hist').querySelectorAll('.det').forEach(x=>{x.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===codeB));sumDraw(x,batch(x.dataset.d))});return}
- if('p'in d){const o=pick(batch(el.dataset.d));if(o.length)withCode(codeB,()=>printLabels(o));return}
+ if('p'in d){const o=pick(batch(el.dataset.d));if(o.length){const k=codeB;askPos(o,p=>withCode(k,()=>printLabels(o,p)))}return}
  const b=d.c!==undefined&&batch(d.c);if(!b)return;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBatelada;Fechada por;ID;Etiqueta;Método;Bipado por;Bipado em\r\n'+b.o.map(x=>[b.b||'',b.c||'',shown(x.id),(x.frs||x.fr).split(', ').map(f=>x.id+f).join(', '),x.m||'',x.bys||'',stamp(x.t)].map(v=>'"'+String(v).replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download=`batelada_${b.b||b.t}.csv`;a.click()});
 draw();$(st.who?'scan':'who').focus();
