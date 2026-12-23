@@ -22,10 +22,10 @@ header{position:relative;background:linear-gradient(180deg,#073b34,#0b4f45);colo
 header>div{position:relative}
 header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header button{background:#062f2a;color:#fff;border-color:#3f8478}header button:hover{background:#0f5f53}
-.scan{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1.1fr);gap:16px;align-items:end;margin-top:20px;padding:16px;background:#062f2a;border-radius:16px;box-shadow:0 12px 30px #02221e80}
+.scan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:16px;align-items:end;margin-top:20px;padding:16px;background:#062f2a;border-radius:16px;box-shadow:0 12px 30px #02221e80}
 .scan label{font-size:14px;font-weight:600;display:block}
-#scan,#who{display:block;margin-top:4px;width:100%;height:60px;border:0;border-radius:8px;background:#fff;color:var(--ink);font-size:26px;font-weight:400;padding:0 16px;font-variant-numeric:tabular-nums}
-#who{font-size:20px}#who.need{box-shadow:0 0 0 4px #ffb3b3}
+#scan,#who,#met{display:block;margin-top:4px;width:100%;height:60px;border:0;border-radius:8px;background:#fff;color:var(--ink);font-size:26px;font-weight:400;padding:0 16px;font-variant-numeric:tabular-nums}
+#who,#met{font-size:20px}#met{height:60px;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:0 12px;cursor:pointer}#who.need,#met.need{box-shadow:0 0 0 4px #ffb3b3}
 #msg{font-size:18px;font-weight:600;min-height:60px;display:flex;align-items:center;padding:6px 14px;border-radius:10px;background:#ffffff1a}
 #msg.bad{background:#ffe1e1;color:#8c0a1f}#msg.warn{background:#ffe9b8;color:#533900}#msg.ok{background:#d3f5e3;color:#07472c}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;max-width:1448px;margin:-44px auto 0;padding:0 24px 120px;position:relative}
@@ -69,6 +69,10 @@ h3{font-size:16px;margin:18px 0 0}
 .det{flex:1 0 100%;background:var(--soft);border-radius:12px;padding:4px 14px;max-height:320px;overflow:auto}
 .det td{font-variant-numeric:tabular-nums}.det th{position:sticky;top:-4px;background:var(--soft)}
 .lock{display:inline-block;padding:1px 8px;border-radius:20px;background:var(--soft);color:var(--main);font-size:13px;font-weight:600}
+.mets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mets span{display:inline-flex;align-items:center;gap:4px;padding-left:14px;border:1px solid var(--line);border-radius:22px;background:var(--soft);font-weight:600}.mets button{border:0;background:none;padding:0 12px;min-height:40px;border-radius:22px;font-size:20px;line-height:1}
+.addm{display:flex;gap:8px;align-items:end}.addm .fld{flex:1;margin:0}
+#cMet{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:8px}
+@media(max-width:1120px){.scan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:860px){main,.scan{grid-template-columns:minmax(0,1fr)}#prev{position:static}header{padding-inline:16px}main{padding-inline:12px}section{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #sheet{display:none}
@@ -86,7 +90,7 @@ h3{font-size:16px;margin:18px 0 0}
 <svg class="wbot" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="s2" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#02221e" flood-opacity=".22"/></filter></defs><path d="M-20 137L0 137C40 137 80 131 120 124C160 116 200 107 240 101C280 95 320 91 360 89C400 87 440 85 480 81C520 77 560 71 600 63C640 56 680 48 720 45C760 43 800 45 840 54C880 62 920 76 960 90C1000 104 1040 117 1080 124C1120 131 1160 132 1200 129C1240 127 1280 120 1320 115C1360 110 1400 107 1440 105L1460 105V460H-20Z" fill="#d2e8e3" filter="url(#s2)"/><path d="M-20 159L0 156C40 153 80 153 120 151C160 150 200 145 240 140C280 135 320 132 360 138C400 143 440 158 480 174C520 191 560 207 600 213C640 218 680 214 720 205C760 196 800 184 840 177C880 170 920 168 960 165C1000 163 1040 159 1080 151C1120 143 1160 133 1200 129C1240 125 1280 129 1320 141C1360 154 1400 173 1440 188L1460 188V460H-20Z" fill="#b3d9d1" filter="url(#s2)"/><path d="M-20 229L0 228C40 227 80 226 120 226C160 226 200 229 240 235C280 241 320 250 360 260C400 270 440 280 480 286C520 292 560 294 600 292C640 289 680 282 720 274C760 266 800 257 840 250C880 244 920 240 960 238C1000 236 1040 236 1080 235C1120 234 1160 232 1200 229C1240 226 1280 222 1320 219C1360 217 1400 217 1440 221L1460 221V460H-20Z" fill="#83c2b7" filter="url(#s2)"/><path d="M-20 343L0 347C40 355 80 358 120 355C160 353 200 346 240 341C280 335 320 331 360 329C400 327 440 326 480 323C520 321 560 315 600 309C640 302 680 295 720 293C760 291 800 294 840 302C880 310 920 322 960 332C1000 342 1040 349 1080 351C1120 352 1160 349 1200 346C1240 342 1280 339 1320 338C1360 337 1400 337 1440 335L1460 335V460H-20Z" fill="#3f9d90" filter="url(#s2)"/><path d="M-20 385L0 383C40 380 80 377 120 376C160 374 200 374 240 373C280 373 320 372 360 370C400 369 440 367 480 365C520 363 560 361 600 361C640 361 680 363 720 366C760 370 800 375 840 381C880 386 920 392 960 396C1000 400 1040 402 1080 402C1120 402 1160 400 1200 397C1240 394 1280 391 1320 388C1360 385 1400 384 1440 382L1460 382V460H-20Z" fill="#0f5f53" filter="url(#s2)"/></svg>
 <header><svg class="wtop" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="s1" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#02221e" flood-opacity=".42"/></filter></defs><path d="M-20 83L0 88C40 99 80 105 120 105C160 106 200 101 240 95C280 89 320 83 360 79C400 76 440 74 480 72C520 71 560 67 600 61C640 56 680 47 720 41C760 34 800 30 840 33C880 36 920 45 960 56C1000 67 1040 80 1080 88C1120 97 1160 100 1200 99C1240 99 1280 94 1320 91C1360 88 1400 86 1440 85L1460 85V340H-20Z" fill="#0f5f53" filter="url(#s1)"/><path d="M-20 142L0 137C40 127 80 120 120 118C160 115 200 115 240 111C280 107 320 100 360 96C400 91 440 91 480 100C520 108 560 125 600 138C640 152 680 161 720 161C760 160 800 152 840 145C880 137 920 132 960 129C1000 127 1040 126 1080 120C1120 115 1160 105 1200 97C1240 89 1280 85 1320 90C1360 96 1400 111 1440 125L1460 125V340H-20Z" fill="#14766a" filter="url(#s1)"/><path d="M-20 164L0 164C40 165 80 164 120 162C160 161 200 158 240 157C280 156 320 157 360 162C400 166 440 173 480 182C520 190 560 200 600 206C640 212 680 215 720 214C760 212 800 207 840 201C880 195 920 188 960 183C1000 179 1040 176 1080 174C1120 173 1160 172 1200 171C1240 169 1280 166 1320 162C1360 158 1400 154 1440 152L1460 152V340H-20Z" fill="#1c9083" filter="url(#s1)"/><path d="M-20 250L0 251C40 252 80 248 120 243C160 238 200 233 240 230C280 227 320 226 360 224C400 223 440 220 480 216C520 211 560 206 600 203C640 201 680 202 720 208C760 213 800 223 840 231C880 240 920 246 960 247C1000 248 1040 245 1080 242C1120 239 1160 236 1200 234C1240 233 1280 233 1320 231C1360 229 1400 224 1440 218L1460 218V340H-20Z" fill="#5bbcae" filter="url(#s1)"/><path d="M-20 258L0 257C40 256 80 255 120 255C160 255 200 254 240 253C280 252 320 251 360 249C400 248 440 247 480 247C520 247 560 249 600 253C640 256 680 261 720 266C760 271 800 275 840 278C880 281 920 281 960 280C1000 279 1040 277 1080 274C1120 271 1160 268 1200 266C1240 264 1280 262 1320 261C1360 261 1400 260 1440 259L1460 259V340H-20Z" fill="#e3f1ee" filter="url(#s1)"/></svg>
  <div class="top"><h1>Etiquetas de amostras</h1><div><button id="bIn">Entrar</button> <button id="bDb" hidden></button> <button id="bHist">Bateladas fechadas</button> <button id="bCfg">Configurações</button></div></div>
- <div class="scan"><label>Quem está bipando<input id="who" list="names" maxlength="40" placeholder="Nome" autocomplete="off" spellcheck="false"></label><datalist id="names"></datalist><label>Amostra<input id="scan" placeholder="Bipe aqui" autocomplete="off" spellcheck="false"></label><div id="msg" role="status">Pronto para ler.</div></div>
+ <div class="scan"><label>Quem está bipando<input id="who" list="names" maxlength="40" placeholder="Nome" autocomplete="off" spellcheck="false"></label><datalist id="names"></datalist><label>Método<select id="met"></select></label><label>Amostra<input id="scan" placeholder="Bipe aqui" autocomplete="off" spellcheck="false"></label><div id="msg" role="status">Pronto para ler.</div></div>
 <div id="pend" hidden><span></span> <button id="pSend">Enviar agora</button></div></header>
 <main>
 <section>
@@ -101,8 +105,8 @@ h3{font-size:16px;margin:18px 0 0}
  <div id="labels"></div><p class="note" id="more"></p>
 </section>
 </main>
-<dialog id="dCfg"><h2>Configurações</h2><div class="form" id="form"></div><p class="note">Na janela de impressão, use escala 100% e margens "Nenhuma" ou "Padrão". O tamanho do papel na impressora deve ser igual ao daqui.</p><div class="bar"><button class="pri" id="cSave">Salvar</button><button id="cCancel">Cancelar</button><button id="cReset" class="link">Voltar ao padrão</button></div></dialog>
-<dialog id="dHist"><h2>Bateladas fechadas</h2><p class="note" id="hNote"></p><label class="fld">Buscar por ID, etiqueta, nome ou batelada<input id="hFind" autocomplete="off"></label><div id="hist"></div><div class="bar"><button id="hClose">Fechar</button></div></dialog>
+<dialog id="dCfg"><h2>Configurações</h2><div id="cMet" hidden><h3>Métodos</h3><p class="note">Valem para todos os computadores e são salvos na hora. Remover um método não altera as bateladas já fechadas.</p><div class="mets" id="mets"></div><form class="addm" id="mF"><label class="fld">Novo método<input id="mNew" maxlength="30" autocomplete="off"></label><button id="mAdd">Adicionar</button></form><p class="note" id="mSt" role="status"></p></div><p class="note"><b>Etiqueta e leitura</b>, só neste computador:</p><div class="form" id="form"></div><p class="note">Na janela de impressão, use escala 100% e margens "Nenhuma" ou "Padrão". O tamanho do papel na impressora deve ser igual ao daqui.</p><div class="bar"><button class="pri" id="cSave">Salvar</button><button id="cCancel">Cancelar</button><button id="cReset" class="link">Voltar ao padrão</button></div></dialog>
+<dialog id="dHist"><h2>Bateladas fechadas</h2><p class="note" id="hNote"></p><label class="fld">Buscar por ID, etiqueta, método, nome ou batelada<input id="hFind" autocomplete="off"></label><div id="hist"></div><div class="bar"><button id="hClose">Fechar</button></div></dialog>
 <dialog id="dClose"><h2>Fechar esta batelada?</h2><p id="clTxt"></p><p><b>Depois de fechada, ela não pode ser alterada nem reaberta.</b> Só será possível reimprimir as etiquetas.</p><div class="bar"><button class="pri" id="clOk">Fechar e imprimir</button><button id="clNo">Voltar e conferir</button></div></dialog>
 <dialog id="dIn"><h2 id="inT">Entrar</h2><p id="inSt" role="status" hidden></p>
 <form id="inF"><label class="fld">PIN da equipe<input id="inPin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
@@ -2425,12 +2429,12 @@ var qrcode = function() {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='etiquetas-amostras-v1';
-const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,dpi:203,border:true,name:true,sound:true};
-let st={rows:[],cfg:{...DEF},hist:[],who:'',names:[],db:{ses:'',papel:'',url:'',temPin:false},pend:null},undo=[],canSave=true;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',names:s.names||[],db:s.db&&s.db.ses!==undefined?s.db:{ses:'',papel:'',url:'',temPin:false},pend:s.pend||null}}catch(e){}
+const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,dpi:203,border:true,name:true,metLabel:false,sound:true};
+let st={rows:[],cfg:{...DEF},hist:[],who:'',met:'',mets:[],names:[],db:{ses:'',papel:'',url:'',temPin:false},pend:null},undo=[],canSave=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',met:s.met||'',mets:s.mets||[],names:s.names||[],db:s.db&&s.db.ses!==undefined?s.db:{ses:'',papel:'',url:'',temPin:false},pend:s.pend||null}}catch(e){}
 /* dados gravados pela versão anterior */
 if(st.cfg.content==='tag')st.cfg.content='id';
-st.rows.forEach(r=>{r.q=r.q||1;r.by=r.by||r.fr.map(()=>'');r.ts=r.ts||r.fr.map(()=>r.t||0);delete r.l;delete r.n});
+st.rows.forEach(r=>{r.q=r.q||1;r.m=r.m||'';r.by=r.by||r.fr.map(()=>'');r.ts=r.ts||r.fr.map(()=>r.t||0);delete r.l;delete r.n});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));canSave=true}catch(e){canSave=false}};
 const mark=()=>{undo.push(JSON.stringify(st.rows));if(undo.length>30)undo.shift()};
 const shown=id=>st.cfg.strip&&/^\d+$/.test(id)?id.replace(/^0+(?=\d)/,''):id;
@@ -2444,15 +2448,17 @@ function read(raw){
  const by=$('who').value.trim().replace(/\s+/g,' ');
  $('who').classList.toggle('need',!by);
  if(!by){say('Leitura não registrada. Informe quem está bipando e bipe de novo.','bad');beep(false);$('who').focus();return}
- st.who=by;if(!st.names.includes(by))st.names=[by,...st.names].slice(0,30);
+ const m=$('met').value;$('met').classList.toggle('need',!m);
+ if(!m){say(st.mets.length?'Leitura não registrada. Escolha o método e bipe de novo.':st.db.ses?'Leitura não registrada. O administrador ainda não cadastrou os métodos.':'Leitura não registrada. Entre para carregar os métodos.','bad');beep(false);$('met').focus();return}
+ st.met=m;st.who=by;if(!st.names.includes(by))st.names=[by,...st.names].slice(0,30);
  const {idLen,frLen}=st.cfg,tot=idLen+frLen;
  if(t.length!==tot||!/^[0-9A-Z]+$/.test(t)){say(`Leitura recusada: "${t.slice(0,30)}" tem ${t.length} caracteres, esperado ${tot}.`,'bad');beep(false);return}
- const id=t.slice(0,idLen),fr=t.slice(idLen),r=st.rows.find(x=>x.id===id);
- if(r&&r.fr.includes(fr)){say(`Repetida: a etiqueta ${t} já foi lida.`,'warn');beep(false);return}
+ const id=t.slice(0,idLen),fr=t.slice(idLen),r=st.rows.find(x=>x.id===id&&x.m===m);
+ if(r&&r.fr.includes(fr)){say(`Repetida: a etiqueta ${t} já foi lida em ${m}.`,'warn');beep(false);return}
  mark();
- if(r){r.fr.push(fr);r.by.push(by);r.ts.push(Date.now());say(`ID ${shown(id)}: mais uma etiqueta, ${t}.`,'ok')}
- else{st.rows.push({id,fr:[fr],by:[by],ts:[Date.now()],t:Date.now(),sel:true,q:1});say(`ID ${shown(id)}, etiqueta ${t}.`,'ok')}
- const old=all().find(b=>b.o.some(x=>x.id===id&&(x.frs||x.fr).split(', ').includes(fr)));
+ if(r){r.fr.push(fr);r.by.push(by);r.ts.push(Date.now());say(`ID ${shown(id)}, ${m}: mais uma etiqueta, ${t}.`,'ok')}
+ else{st.rows.push({id,m,fr:[fr],by:[by],ts:[Date.now()],t:Date.now(),sel:true,q:1});say(`ID ${shown(id)}, ${m}, etiqueta ${t}.`,'ok')}
+ const old=all().find(b=>b.o.some(x=>x.id===id&&(x.m||'')===m&&(x.frs||x.fr).split(', ').includes(fr)));
  if(old){say(`Etiqueta ${t} incluída, mas ela já está na batelada fechada ${old.b||fmt(old.t)}.`,'warn');beep(false)}else beep(true);
  draw();
 }
@@ -2466,9 +2472,12 @@ $('who').value=st.who;
 const whoFix=()=>{const n=st.cfg.idLen+st.cfg.frLen,m=$('who').value.match(new RegExp('^(.*?)(\\d{'+n+'})$'));if(!m)return false;$('who').value=m[1];const b=$('who').value.trim();if(b)$('scan').focus();read(m[2]);return true};
 $('who').addEventListener('input',()=>{$('who').classList.remove('need');whoFix()});
 $('who').addEventListener('change',()=>{st.who=$('who').value.trim();save()});
-$('who').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('who').value.trim())$('scan').focus()}});
+$('who').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('who').value.trim())$($('met').value?'scan':'met').focus()}});
+$('met').addEventListener('change',()=>{st.met=$('met').value;$('met').classList.remove('need');save();$('scan').focus()});
+const metDraw=()=>{const el=$('met');if(!st.mets.includes(st.met))st.met='';const h=`<option value="">${st.mets.length?'Escolha':'Entre para carregar'}</option>`+st.mets.map(m=>`<option>${esc(m)}</option>`).join('');if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}el.value=st.met};
+const setMets=l=>{if(Array.isArray(l)){st.mets=l.map(String);save();metDraw()}};
 /* o bip funciona mesmo se o cursor estiver em outro lugar da tela */
-addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1||e.key===' ')return;const a=document.activeElement;if(a&&a.matches('input:not([type=checkbox]),select'))return;$('scan').focus()});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1||e.key===' ')return;const a=document.activeElement;if(a&&a.matches('input:not([type=checkbox]),select')&&!(a.id==='met'&&/\d/.test(e.key)))return;$('scan').focus()});
 
 /* ---------- desenho da etiqueta (unidades em mm) ---------- */
 const payload=x=>st.cfg.content==='id'?shown(x.id):x.id+x.fr;
@@ -2485,7 +2494,7 @@ function geo(t){const c=st.cfg,dot=25.4/c.dpi;
  if(c.code==='bar'){const s=matrix('bar',t),d=Math.floor(c.w/(s.length+20)/dot+1e-6);return{m:s,u:d*dot,d}}
  const q=matrix('qr',t),d=Math.floor(Math.min(c.h-.6,c.w*.6)/(q.length+8)/dot+1e-6);return{m:q,u:d*dot,d}}
 function svg(x,pos){
- const c=st.cfg,{w:W,h:H}=c,g=geo(payload(x)),id=shown(x.id),nm=c.name&&x.by?short(x.by):'',dot=25.4/c.dpi;
+ const c=st.cfg,{w:W,h:H}=c,g=geo(payload(x)),id=shown(x.id),nm=[c.name&&x.by?short(x.by):'',c.metLabel&&x.m?x.m:''].filter(Boolean).join(' / '),dot=25.4/c.dpi;
  const snap=v=>Math.round(v/dot)*dot;let b='',tx='';
  const T=(s,X,Y,f,w,cl)=>`<text x="${R(X)}" y="${R(Y)}" font-size="${R(f)}" font-weight="${w}" fill="${cl}" text-anchor="middle">${esc(s)}</text>`;
  if(g.d>0){
@@ -2501,7 +2510,7 @@ function svg(x,pos){
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" ${pos||''} font-family="Arial,Helvetica,sans-serif">${bd}<path d="${b}" fill="#000" shape-rendering="crispEdges"/>${tx}</svg>`}
 
 function items(rows=st.rows.filter(r=>r.sel)){
- const o=[];for(const r of rows)for(let i=0;i<r.q;i++)o.push({id:r.id,fr:r.fr[0],frs:r.fr.join(', '),by:r.by[0],bys:[...new Set(r.by.filter(Boolean))].join(', '),t:r.t});
+ const o=[];for(const r of rows)for(let i=0;i<r.q;i++)o.push({id:r.id,m:r.m||'',fr:r.fr[0],frs:r.fr.join(', '),by:r.by[0],bys:[...new Set(r.by.filter(Boolean))].join(', '),t:r.t});
  return o}
 
 /* ---------- impressão ---------- */
@@ -2540,7 +2549,7 @@ async function send(){
  if(busy||!st.pend)return;const p=st.pend;busy=true;draw();
  const o=items(p.rows);
  try{await upload(p);busy=false;try{await pull()}catch(e){}
-  const done={b:p.b,t:p.t,c:p.c,o,d:p.rows.flatMap(r=>r.fr.map((f,i)=>[r.id+f,r.ts[i]||p.t]))};
+  const done={b:p.b,t:p.t,c:p.c,o,d:p.rows.flatMap(r=>r.fr.map((f,i)=>[r.id+f,r.ts[i]||p.t,r.m]))};
   if(!cloud.some(x=>x.b===p.b))cloud.unshift(done);
   st.pend=null;busy=false;draw();say(`Batelada ${p.b} fechada e gravada na planilha.`,'ok');
  }catch(e){busy=false;draw();say('A batelada ainda não foi gravada. '+e.message,'bad');beep(false);if(!st.db.ses)openIn(e.message);return}
@@ -2555,20 +2564,25 @@ async function call(acao,d){
  if(!j.ok){if(j.sair)leave();throw Error(j.erro)}
  return j}
 async function upload(p){
- await call('fechar',{batelada:p.b,em:stamp(p.t),por:p.c,linhas:p.rows.flatMap(r=>r.fr.map((f,i)=>[shown(r.id),r.id+f,r.by[i]||'não informado',stamp(r.ts[i]||p.t),i?0:r.q]))})}
+ await call('fechar',{batelada:p.b,em:stamp(p.t),por:p.c,linhas:p.rows.flatMap(r=>r.fr.map((f,i)=>[shown(r.id),r.id+f,r.by[i]||'não informado',stamp(r.ts[i]||p.t),i?0:r.q,r.m||'não informado']))})}
 async function pull(){
- const v=(await call('listar')).linhas,m=new Map(),D={};
- for(const[b,t,c,,full='',by='',ts,q]of v){if(!b||!full)continue;(D[b]=D[b]||[]).push([full,unstamp(ts)]);if(!m.has(b))m.set(b,{b,t:unstamp(t),c,rows:new Map()});
-  const k=st.cfg.frLen,id=full.slice(0,full.length-k),fr=full.slice(full.length-k),g=m.get(b).rows;if(!g.has(id))g.set(id,{id,fr:[],by:[],t:unstamp(ts),q:0});const r=g.get(id);r.fr.push(fr);r.by.push(by);r.q+=Number(q)||0}
+ const j=await call('listar'),v=j.linhas,m=new Map(),D={};setMets(j.metodos);
+ for(const[b,t,c,,full='',by='',ts,q,me='']of v){if(!b||!full)continue;(D[b]=D[b]||[]).push([full,unstamp(ts),me]);if(!m.has(b))m.set(b,{b,t:unstamp(t),c,rows:new Map()});
+  const k=st.cfg.frLen,id=full.slice(0,full.length-k),fr=full.slice(full.length-k),g=m.get(b).rows,key=id+'|'+me;if(!g.has(key))g.set(key,{id,m:me,fr:[],by:[],t:unstamp(ts),q:0});const r=g.get(key);r.fr.push(fr);r.by.push(by);r.q+=Number(q)||0}
  cloud=[...m.values()].map(x=>({b:x.b,t:x.t,c:x.c,d:D[x.b],o:items([...x.rows.values()])})).filter(x=>x.o.length)}
 const note=(i,t)=>{$(i).textContent=t||'';$(i).hidden=!t},adm=()=>st.db.papel==='admin'&&!!st.db.ses;
 function dbDraw(){$('bIn').hidden=adm();$('bIn').textContent=st.db.ses?'Equipe conectada':'Entrar';$('bIn').className=st.db.ses?'on':'offl';$('bDb').hidden=!adm();$('bDb').textContent='Administrador';$('bDb').className='on';
  $('dbOpen').href=/^https:\/\/docs\.google\.com\//.test(st.db.url)?st.db.url:'#';$('pinSt').textContent=st.db.temPin?'Já existe um PIN. Ao trocar, todos precisam entrar de novo.':'Ainda não há PIN. Sem ele, a equipe não consegue entrar.'}
 function openIn(t){const on=!!st.db.ses;$('inT').textContent=on?'Equipe conectada':'Entrar';$('inF').hidden=on;$('inOut').hidden=!on;$('inPin').value='';note('inSt',t||(on?'Este computador pode fechar bateladas e reimprimir.':''));if(!$('dIn').open)$('dIn').showModal();if(!on)$('inPin').focus()}
 function openDb(t){$('dbUrl').value=st.db.url;$('dbPin').value=$('dbPin2').value='';note('dbSt',t);dbDraw();if(!$('dDb').open)$('dDb').showModal()}
-async function enter(j){Object.assign(st.db,{ses:j.sessao,papel:j.papel,url:j.planilha||'',temPin:!!j.temPin});save();$('dIn').close();draw();
+async function enter(j){Object.assign(st.db,{ses:j.sessao,papel:j.papel,url:j.planilha||'',temPin:!!j.temPin});setMets(j.metodos);save();$('dIn').close();draw();
  if(adm()&&!st.db.temPin)openDb('Você entrou como administrador. Agora defina o PIN da equipe.');else{say(adm()?'Você entrou como administrador.':'Equipe conectada.','ok');$('scan').focus()}
  try{await pull()}catch(e){say(e.message,'bad')}draw()}
+function metsDraw(){$('cMet').hidden=!adm();$('mets').innerHTML=st.mets.map((m,i)=>`<span>${esc(m)}<button type="button" data-m="${i}" aria-label="Remover ${esc(m)}">&times;</button></span>`).join('')||'<p class="note">Nenhum método cadastrado.</p>'}
+let mBusy=false;
+async function metsSave(l,ok){if(mBusy)return false;mBusy=true;$('mSt').textContent='Salvando...';let r=false;try{setMets((await call('definirMetodos',{metodos:l})).metodos);$('mSt').textContent=ok;r=true}catch(e){$('mSt').textContent=e.message}mBusy=false;metsDraw();draw();return r}
+$('mets').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=st.mets[b.dataset.m];metsSave(st.mets.filter(x=>x!==m),`${m} removido.`)});
+$('mF').onsubmit=async e=>{e.preventDefault();const v=$('mNew').value.trim().replace(/\s+/g,' ');if(!v)return;if(st.mets.some(x=>x.toLowerCase()===v.toLowerCase())){$('mSt').textContent=`${v} já está cadastrado.`;return}if(await metsSave([...st.mets,v],`${v} adicionado.`))$('mNew').value='';$('mNew').focus()};
 $('bIn').onclick=()=>openIn();$('bDb').onclick=()=>openDb();$('inNo').onclick=()=>$('dIn').close();$('dbClose').onclick=()=>$('dDb').close();
 $('inOut').onclick=$('dbOut').onclick=()=>{leave();$('dIn').close();$('dDb').close();say('Você saiu neste computador.');draw()};
 $('inF').onsubmit=async e=>{e.preventDefault();const pin=$('inPin').value.trim();if(!pin)return;note('inSt','Conferindo...');$('inOk').disabled=true;try{await enter(await call('entrarPin',{pin}))}catch(x){note('inSt',x.message);$('inPin').select()}$('inOk').disabled=false};
@@ -2585,12 +2599,12 @@ $('dbPinOk').onclick=dbDo(async()=>{const a=$('dbPin').value,b=$('dbPin2').value
 
 /* ---------- tela ---------- */
 function draw(){
- save();dbDraw();$('pend').hidden=!st.pend;if(st.pend){$('pend').firstElementChild.textContent=busy?`Gravando a batelada ${st.pend.b}...`:`A batelada ${st.pend.b} está fechada, mas falta gravar.`;$('pSend').disabled=busy}
+ metDraw();save();dbDraw();$('pend').hidden=!st.pend;if(st.pend){$('pend').firstElementChild.textContent=busy?`Gravando a batelada ${st.pend.b}...`:`A batelada ${st.pend.b} está fechada, mas falta gravar.`;$('pSend').disabled=busy}
  const rs=st.rows;$('names').innerHTML=st.names.map(n=>`<option value="${esc(n)}">`).join('');
  $('bUndo').disabled=!undo.length;for(const b of['bAll','bNone','bClear'])$(b).disabled=!rs.length;
- $('list').innerHTML=rs.length?`<div class="wrap"><table><thead><tr><th>Usar</th><th>ID e etiqueta</th><th>Bipado por</th><th>Imprimir</th><th></th></tr></thead><tbody>${rs.map((r,i)=>`<tr data-i="${i}" class="${r.sel?'':'off'}"><td><input type="checkbox" aria-label="Usar amostra ${esc(shown(r.id))}" ${r.sel?'checked':''}></td><td><span class="id">${esc(shown(r.id))}</span><br><span class="note">etiqueta ${esc(r.fr.map(f=>r.id+f).join(', '))}</span></td><td>${esc([...new Set(r.by.filter(Boolean))].join(', ')||'não informado')}</td><td><input class="num" inputmode="numeric" aria-label="Quantidade de etiquetas" value="${r.q}"></td><td><button class="link" data-x>Excluir</button></td></tr>`).join('')}</tbody></table></div>`:
+ $('list').innerHTML=rs.length?`<div class="wrap"><table><thead><tr><th>Usar</th><th>ID e etiqueta</th><th>Método</th><th>Bipado por</th><th>Imprimir</th><th></th></tr></thead><tbody>${rs.map((r,i)=>`<tr data-i="${i}" class="${r.sel?'':'off'}"><td><input type="checkbox" aria-label="Usar amostra ${esc(shown(r.id))}" ${r.sel?'checked':''}></td><td><span class="id">${esc(shown(r.id))}</span><br><span class="note">etiqueta ${esc(r.fr.map(f=>r.id+f).join(', '))}</span></td><td>${esc(r.m||'não informado')}</td><td>${esc([...new Set(r.by.filter(Boolean))].join(', ')||'não informado')}</td><td><input class="num" inputmode="numeric" aria-label="Quantidade de etiquetas" value="${r.q}"></td><td><button class="link" data-x>Excluir</button></td></tr>`).join('')}</tbody></table></div>`:
  '<div class="empty"><p>Nenhuma amostra ainda. Bipe a primeira: ela aparece aqui já selecionada.</p><button id="bEx">Testar com 4 amostras fictícias</button></div>';
- if($('bEx'))$('bEx').onclick=()=>{if(!$('who').value.trim())$('who').value='Teste';['012370540001','012370550001','012370550002','012370610001','012370720001'].forEach(read);say('Exemplo carregado. Use "Limpar lista" antes de começar de verdade.','warn')};
+ if($('bEx'))$('bEx').onclick=()=>{if(!$('who').value.trim())$('who').value='Teste';if(!$('met').value&&st.mets.length)$('met').value=st.mets[0];if(!$('met').value){openIn('Entre para carregar os métodos.');return}['012370540001','012370550001','012370550002','012370610001','012370720001'].forEach(read);say('Exemplo carregado. Use "Limpar lista" antes de começar de verdade.','warn')};
  const o=items(),c=st.cfg,p=problem(o);
  $('count').textContent=o.length+(o.length===1?' etiqueta':' etiquetas');
  $('sub').textContent=`${rs.filter(r=>r.sel).length} de ${rs.length} amostras selecionadas. Etiqueta de ${c.w} x ${c.h} mm, ${c.cols} por linha, ${c.paper==='a4'?'folha A4':'em rolo'}.`;
@@ -2614,9 +2628,9 @@ $('bUndo').onclick=()=>{if(undo.length)st.rows=JSON.parse(undo.pop());say('Últi
 $('tBar').onclick=()=>{st.cfg.code='bar';draw()};$('tQr').onclick=()=>{st.cfg.code='qr';draw()};
 
 /* ---------- configurações ---------- */
-const F=[['content','O que o código contém',{id:'Só o ID',full:'Número completo da etiqueta'}],['paper','Papel',{rolo:'Rolo (impressora térmica)',a4:'Folha A4'}],['w','Largura da etiqueta (mm)',10,200],['h','Altura da etiqueta (mm)',8,280],['cols','Etiquetas por linha',1,12],['gapX','Espaço entre colunas (mm)',0,50],['gapY','Espaço entre linhas, só A4 (mm)',0,50],['mx','Margem lateral (mm)',0,60],['my','Margem superior, só A4 (mm)',0,60],['dpi','Resolução da impressora',{203:'203 dpi',300:'300 dpi',600:'600 dpi'}],['idLen','Caracteres do ID no bip',1,30],['frLen','Caracteres do frasco no bip',0,20],['strip','Tirar zeros à esquerda do ID'],['border','Imprimir a borda'],['name','Imprimir quem bipou na etiqueta'],['sound','Som ao bipar']];
+const F=[['content','O que o código contém',{id:'Só o ID',full:'Número completo da etiqueta'}],['paper','Papel',{rolo:'Rolo (impressora térmica)',a4:'Folha A4'}],['w','Largura da etiqueta (mm)',10,200],['h','Altura da etiqueta (mm)',8,280],['cols','Etiquetas por linha',1,12],['gapX','Espaço entre colunas (mm)',0,50],['gapY','Espaço entre linhas, só A4 (mm)',0,50],['mx','Margem lateral (mm)',0,60],['my','Margem superior, só A4 (mm)',0,60],['dpi','Resolução da impressora',{203:'203 dpi',300:'300 dpi',600:'600 dpi'}],['idLen','Caracteres do ID no bip',1,30],['frLen','Caracteres do frasco no bip',0,20],['strip','Tirar zeros à esquerda do ID'],['border','Imprimir a borda'],['name','Imprimir quem bipou na etiqueta'],['metLabel','Imprimir o método na etiqueta'],['sound','Som ao bipar']];
 function form(c){$('form').innerHTML=F.map(([k,t,a,b])=>typeof DEF[k]==='boolean'?`<label class="chk"><input type="checkbox" id="c_${k}" ${c[k]?'checked':''}>${t}</label>`:`<label>${t}${typeof a==='object'?`<select id="c_${k}">${Object.entries(a).map(([v,s])=>`<option value="${v}" ${String(c[k])===v?'selected':''}>${s}</option>`).join('')}</select>`:`<input id="c_${k}" value="${esc(String(c[k]).replace('.',','))}">`}</label>`).join('')}
-$('bCfg').onclick=()=>{form(st.cfg);$('dCfg').showModal()};$('cCancel').onclick=()=>$('dCfg').close();$('cReset').onclick=()=>form(DEF);
+$('bCfg').onclick=()=>{form(st.cfg);metsDraw();$('mSt').textContent='';$('dCfg').showModal()};$('cCancel').onclick=()=>$('dCfg').close();$('cReset').onclick=()=>form(DEF);
 $('cSave').onclick=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c_'+k);
   if(typeof DEF[k]==='boolean')n[k]=e.checked;else if(typeof DEF[k]==='number'){const v=Number(e.value.replace(',','.'));const int=['cols','idLen','frLen'].includes(k);if(!e.value.trim()||!isFinite(v)||(typeof a==='number'&&(v<a||v>b))||(int&&v%1)){e.setCustomValidity(`Use um ${int?'número inteiro':'valor'} de ${a} a ${b}.`);e.reportValidity();e.oninput=()=>e.setCustomValidity('');return}n[k]=v}else n[k]=e.value}
  st.cfg=n;$('dCfg').close();draw()};
@@ -2624,11 +2638,11 @@ $('cSave').onclick=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c
 /* ---------- histórico ---------- */
 const openB=new Set();
 function detail(b){
- const L=b.d||[...new Map(b.o.flatMap(x=>(x.frs||x.fr).split(', ').map(f=>[x.id+f,x.t]))).entries()],k=st.cfg.frLen,day=t=>new Date(t).toDateString();
- return`<table><thead><tr><th>ID</th><th>Etiqueta</th><th>Hora</th></tr></thead><tbody>${L.map(([f,t])=>`<tr><td>${esc(shown(f.slice(0,f.length-k)))}</td><td>${esc(f)}</td><td>${t?(day(t)===day(b.t)?'':new Date(t).toLocaleDateString('pt-BR')+' ')+new Date(t).toLocaleTimeString('pt-BR'):'sem hora'}</td></tr>`).join('')}</tbody></table>`}
+ const L=b.d||[...new Map(b.o.flatMap(x=>(x.frs||x.fr).split(', ').map(f=>[x.id+f,[x.id+f,x.t,x.m]]))).values()],k=st.cfg.frLen,day=t=>new Date(t).toDateString();
+ return`<table><thead><tr><th>ID</th><th>Etiqueta</th><th>Método</th><th>Hora</th></tr></thead><tbody>${L.map(([f,t,m])=>`<tr><td>${esc(shown(f.slice(0,f.length-k)))}</td><td>${esc(f)}</td><td>${esc(m||'não informado')}</td><td>${t?(day(t)===day(b.t)?'':new Date(t).toLocaleDateString('pt-BR')+' ')+new Date(t).toLocaleTimeString('pt-BR'):'sem hora'}</td></tr>`).join('')}</tbody></table>`}
 function hist(){
- const q=$('hFind').value.trim().toLowerCase(),L=all().filter(b=>!q||[b.b,b.c,...b.o.flatMap(x=>[shown(x.id),x.bys,...(x.frs||x.fr).split(', ').map(f=>x.id+f)])].some(v=>String(v||'').toLowerCase().includes(q)));
- $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;const id=esc(b.b||b.t),op=openB.has(String(b.b||b.t));return`<div class="h"><button class="hb" data-o="${id}" aria-expanded="${op}"><span><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta impressa':'etiquetas impressas'}.</span></span></button><div><button data-p="${id}">Reimprimir</button> <button data-c="${id}">Baixar CSV</button></div>${op?`<div class="det">${detail(b)}</div>`:''}</div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
+ const q=$('hFind').value.trim().toLowerCase(),L=all().filter(b=>!q||[b.b,b.c,...b.o.flatMap(x=>[shown(x.id),x.bys,x.m,...(x.frs||x.fr).split(', ').map(f=>x.id+f)])].some(v=>String(v||'').toLowerCase().includes(q)));
+ $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;const id=esc(b.b||b.t),op=openB.has(String(b.b||b.t));return`<div class="h"><button class="hb" data-o="${id}" aria-expanded="${op}"><span><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${esc([...new Set(b.o.map(x=>x.m).filter(Boolean))].join(', ')).replace(/(.)$/,'$1. ')}${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta impressa':'etiquetas impressas'}.</span></span></button><div><button data-p="${id}">Reimprimir</button> <button data-c="${id}">Baixar CSV</button></div>${op?`<div class="det">${detail(b)}</div>`:''}</div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
  if(L.length>100)$('hist').insertAdjacentHTML('beforeend','<p class="note">Mostrando as 100 mais recentes. Use a busca para achar as outras.</p>')}
 $('bHist').onclick=async()=>{$('hFind').value='';openB.clear();hist();$('dHist').showModal();const N=t=>$('hNote').textContent=t;
  if(!st.db.ses){N('Entre para ver as bateladas da planilha.');return}
@@ -2637,7 +2651,7 @@ $('hClose').onclick=()=>$('dHist').close();$('hFind').oninput=hist;
 $('hist').addEventListener('click',e=>{const hb=e.target.closest('[data-o]');if(hb){const k=hb.dataset.o;openB.has(k)?openB.delete(k):openB.add(k);hist();[...$('hist').querySelectorAll('[data-o]')].find(x=>x.dataset.o===k)?.focus();return}
  const d=e.target.dataset,b=all().find(x=>String(x.b||x.t)===(d.p??d.c));if(!b)return;
  if(d.p!==undefined){const p=problem(b.o);$('dHist').close();if(p&&p!=='warn')say(p,'bad');else printLabels(b.o);return}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBatelada;Fechada por;ID;Etiqueta;Bipado por;Bipado em\r\n'+b.o.map(x=>[b.b||'',b.c||'',shown(x.id),(x.frs||x.fr).split(', ').map(f=>x.id+f).join(', '),x.bys||'',stamp(x.t)].map(v=>'"'+String(v).replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download=`batelada_${b.b||b.t}.csv`;a.click()});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBatelada;Fechada por;ID;Etiqueta;Método;Bipado por;Bipado em\r\n'+b.o.map(x=>[b.b||'',b.c||'',shown(x.id),(x.frs||x.fr).split(', ').map(f=>x.id+f).join(', '),x.m||'',x.bys||'',stamp(x.t)].map(v=>'"'+String(v).replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download=`batelada_${b.b||b.t}.csv`;a.click()});
 draw();$(st.who?'scan':'who').focus();
 if(st.db.ses)pull().catch(e=>say(e.message,'bad')).finally(draw);
 }
