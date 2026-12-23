@@ -2430,7 +2430,7 @@ var qrcode = function() {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='etiquetas-amostras-v1';
-const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,dpi:203,border:true,name:true,metLabel:false,sound:true};
+const DEF={idLen:8,frLen:4,strip:true,code:'bar',content:'id',paper:'rolo',w:33,h:21,cols:3,gapX:2,gapY:0,mx:1,my:10,dpi:203,border:true,name:true,metLabel:false,dateLabel:false,sound:true};
 let st={rows:[],cfg:{...DEF},hist:[],who:'',met:'',mets:[],names:[],db:{ses:'',papel:'',url:'',temPin:false},pend:null},undo=[],canSave=true;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={rows:s.rows||[],cfg:{...DEF,...s.cfg},hist:s.hist||[],who:s.who||'',met:s.met||'',mets:s.mets||[],names:s.names||[],db:s.db&&s.db.ses!==undefined?s.db:{ses:'',papel:'',url:'',temPin:false},pend:s.pend||null}}catch(e){}
 /* dados gravados pela versão anterior */
@@ -2495,7 +2495,7 @@ function geo(t){const c=st.cfg,dot=25.4/c.dpi;
  if(c.code==='bar'){const s=matrix('bar',t),d=Math.floor(c.w/(s.length+20)/dot+1e-6);return{m:s,u:d*dot,d}}
  const q=matrix('qr',t),d=Math.floor(Math.min(c.h-.6,c.w*.6)/(q.length+8)/dot+1e-6);return{m:q,u:d*dot,d}}
 function svg(x,pos){
- const c=st.cfg,{w:W,h:H}=c,g=geo(payload(x)),id=shown(x.id),nm=[c.name&&x.by?short(x.by):'',c.metLabel&&x.m?x.m:''].filter(Boolean).join(' / '),dot=25.4/c.dpi;
+ const c=st.cfg,{w:W,h:H}=c,g=geo(payload(x)),id=shown(x.id),ex=[c.name&&x.by?short(x.by):'',c.metLabel&&x.m?x.m:'',c.dateLabel&&x.t?z2(new Date(x.t).getDate())+'/'+z2(new Date(x.t).getMonth()+1):''].filter(Boolean),nm=ex.join(' · '),dot=25.4/c.dpi;
  const snap=v=>Math.round(v/dot)*dot;let b='',tx='';
  const T=(s,X,Y,f,w,cl)=>`<text x="${R(X)}" y="${R(Y)}" font-size="${R(f)}" font-weight="${w}" fill="${cl}" text-anchor="middle">${esc(s)}</text>`;
  if(g.d>0){
@@ -2505,7 +2505,9 @@ function svg(x,pos){
   else{const n=g.m.length,s=(n+8)*g.u,L=snap(.2)+4*g.u,y=snap((H-s)/2)+4*g.u;
    g.m.forEach((r,j)=>b+=runs(r,(i,k)=>`M${R(L+i*g.u)} ${R(y+j*g.u)}h${R(k*g.u)}v${R(g.u)}h${R(-k*g.u)}z`));
    const a=W-s-1,X=s+a/2;
-   tx=T(id,X,H*(nm?.5:.57),Math.min(H*.22,a*.96/(id.length*.6)),700,'#000')+(nm?T(nm,X,H*.7,Math.min(H*.14,a*.96/(nm.length*.58)),400,'#000'):'')}
+   /* no QR sobra pouca largura: cada informação ganha a sua linha */
+   const k=ex.length,top=[.57,.5,.42,.34][k],st2=[0,.2,.18,.165][k];
+   tx=T(id,X,H*top,Math.min(H*.22,a*.96/(id.length*.6)),700,'#000')+ex.map((e,i)=>T(e,X,H*(top+st2*(i+1)+.01),Math.min(H*.14,a*.96/(e.length*.58)),400,'#000')).join('')}
  }
  const bd=c.border?`<rect x=".2" y=".2" width="${R(W-.4)}" height="${R(H-.4)}" rx=".9" fill="none" stroke="#000" stroke-width=".25"/>`:'';
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" ${pos||''} font-family="Arial,Helvetica,sans-serif">${bd}<path d="${b}" fill="#000" shape-rendering="crispEdges"/>${tx}</svg>`}
@@ -2629,7 +2631,7 @@ $('bUndo').onclick=()=>{if(undo.length)st.rows=JSON.parse(undo.pop());say('Últi
 $('tBar').onclick=()=>{st.cfg.code='bar';draw()};$('tQr').onclick=()=>{st.cfg.code='qr';draw()};
 
 /* ---------- configurações ---------- */
-const F=[['content','O que o código contém',{id:'Só o ID',full:'Número completo da etiqueta'}],['paper','Papel',{rolo:'Rolo (impressora térmica)',a4:'Folha A4'}],['w','Largura da etiqueta (mm)',10,200],['h','Altura da etiqueta (mm)',8,280],['cols','Etiquetas por linha',1,12],['gapX','Espaço entre colunas (mm)',0,50],['gapY','Espaço entre linhas, só A4 (mm)',0,50],['mx','Margem lateral (mm)',0,60],['my','Margem superior, só A4 (mm)',0,60],['dpi','Resolução da impressora',{203:'203 dpi',300:'300 dpi',600:'600 dpi'}],['idLen','Caracteres do ID no bip',1,30],['frLen','Caracteres do frasco no bip',0,20],['strip','Tirar zeros à esquerda do ID'],['border','Imprimir a borda'],['name','Imprimir quem bipou na etiqueta'],['metLabel','Imprimir o método na etiqueta'],['sound','Som ao bipar']];
+const F=[['content','O que o código contém',{id:'Só o ID',full:'Número completo da etiqueta'}],['paper','Papel',{rolo:'Rolo (impressora térmica)',a4:'Folha A4'}],['w','Largura da etiqueta (mm)',10,200],['h','Altura da etiqueta (mm)',8,280],['cols','Etiquetas por linha',1,12],['gapX','Espaço entre colunas (mm)',0,50],['gapY','Espaço entre linhas, só A4 (mm)',0,50],['mx','Margem lateral (mm)',0,60],['my','Margem superior, só A4 (mm)',0,60],['dpi','Resolução da impressora',{203:'203 dpi',300:'300 dpi',600:'600 dpi'}],['idLen','Caracteres do ID no bip',1,30],['frLen','Caracteres do frasco no bip',0,20],['strip','Tirar zeros à esquerda do ID'],['border','Imprimir a borda'],['name','Imprimir quem bipou na etiqueta'],['metLabel','Imprimir o método na etiqueta'],['dateLabel','Imprimir a data do bip na etiqueta (dd/mm)'],['sound','Som ao bipar']];
 function form(c){$('form').innerHTML=F.map(([k,t,a,b])=>typeof DEF[k]==='boolean'?`<label class="chk"><input type="checkbox" id="c_${k}" ${c[k]?'checked':''}>${t}</label>`:`<label>${t}${typeof a==='object'?`<select id="c_${k}">${Object.entries(a).map(([v,s])=>`<option value="${v}" ${String(c[k])===v?'selected':''}>${s}</option>`).join('')}</select>`:`<input id="c_${k}" value="${esc(String(c[k]).replace('.',','))}">`}</label>`).join('')}
 $('bCfg').onclick=()=>{form(st.cfg);metsDraw();$('mSt').textContent='';$('dCfg').showModal()};$('cCancel').onclick=()=>$('dCfg').close();$('cReset').onclick=()=>form(DEF);
 $('cSave').onclick=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c_'+k);
