@@ -63,6 +63,11 @@ h3{font-size:16px;margin:18px 0 0}
 #bDb.on{background:#d3f5e3;color:#07472c;border-color:#d3f5e3}
 #bDb.offl{background:#ffe9b8;color:#533900;border-color:#ffe9b8}
 #pend{margin-top:12px;padding:10px 14px;border-radius:10px;background:#ffe9b8;color:#533900;font-weight:600}#pend[hidden]{display:none}#pend button{margin-left:8px}
+.hb{flex:1 1 260px;min-height:0;padding:8px;border:0;background:none;text-align:left;display:flex;gap:10px;align-items:center}
+.hb::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--main);border-bottom:2px solid var(--main);transform:rotate(-45deg);transition:transform .15s}
+.hb[aria-expanded=true]::before{transform:rotate(45deg)}
+.det{flex:1 0 100%;background:var(--soft);border-radius:12px;padding:4px 14px;max-height:320px;overflow:auto}
+.det td{font-variant-numeric:tabular-nums}.det th{position:sticky;top:-4px;background:var(--soft)}
 .lock{display:inline-block;padding:1px 8px;border-radius:20px;background:var(--soft);color:var(--main);font-size:13px;font-weight:600}
 @media(max-width:860px){main,.scan{grid-template-columns:minmax(0,1fr)}#prev{position:static}header{padding-inline:16px}main{padding-inline:12px}section{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -2535,7 +2540,7 @@ async function send(){
  if(busy||!st.pend)return;const p=st.pend;busy=true;draw();
  const o=items(p.rows);
  try{await upload(p);busy=false;try{await pull()}catch(e){}
-  const done={b:p.b,t:p.t,c:p.c,o};
+  const done={b:p.b,t:p.t,c:p.c,o,d:p.rows.flatMap(r=>r.fr.map((f,i)=>[r.id+f,r.ts[i]||p.t]))};
   if(!cloud.some(x=>x.b===p.b))cloud.unshift(done);
   st.pend=null;busy=false;draw();say(`Batelada ${p.b} fechada e gravada na planilha.`,'ok');
  }catch(e){busy=false;draw();say('A batelada ainda não foi gravada. '+e.message,'bad');beep(false);if(!st.db.ses)openIn(e.message);return}
@@ -2552,10 +2557,10 @@ async function call(acao,d){
 async function upload(p){
  await call('fechar',{batelada:p.b,em:stamp(p.t),por:p.c,linhas:p.rows.flatMap(r=>r.fr.map((f,i)=>[shown(r.id),r.id+f,r.by[i]||'não informado',stamp(r.ts[i]||p.t),i?0:r.q]))})}
 async function pull(){
- const v=(await call('listar')).linhas,m=new Map();
- for(const[b,t,c,,full='',by='',ts,q]of v){if(!b||!full)continue;if(!m.has(b))m.set(b,{b,t:unstamp(t),c,rows:new Map()});
+ const v=(await call('listar')).linhas,m=new Map(),D={};
+ for(const[b,t,c,,full='',by='',ts,q]of v){if(!b||!full)continue;(D[b]=D[b]||[]).push([full,unstamp(ts)]);if(!m.has(b))m.set(b,{b,t:unstamp(t),c,rows:new Map()});
   const k=st.cfg.frLen,id=full.slice(0,full.length-k),fr=full.slice(full.length-k),g=m.get(b).rows;if(!g.has(id))g.set(id,{id,fr:[],by:[],t:unstamp(ts),q:0});const r=g.get(id);r.fr.push(fr);r.by.push(by);r.q+=Number(q)||0}
- cloud=[...m.values()].map(x=>({b:x.b,t:x.t,c:x.c,o:items([...x.rows.values()])})).filter(x=>x.o.length)}
+ cloud=[...m.values()].map(x=>({b:x.b,t:x.t,c:x.c,d:D[x.b],o:items([...x.rows.values()])})).filter(x=>x.o.length)}
 const note=(i,t)=>{$(i).textContent=t||'';$(i).hidden=!t},adm=()=>st.db.papel==='admin'&&!!st.db.ses;
 function dbDraw(){$('bIn').hidden=adm();$('bIn').textContent=st.db.ses?'Equipe conectada':'Entrar';$('bIn').className=st.db.ses?'on':'offl';$('bDb').hidden=!adm();$('bDb').textContent='Administrador';$('bDb').className='on';
  $('dbOpen').href=/^https:\/\/docs\.google\.com\//.test(st.db.url)?st.db.url:'#';$('pinSt').textContent=st.db.temPin?'Já existe um PIN. Ao trocar, todos precisam entrar de novo.':'Ainda não há PIN. Sem ele, a equipe não consegue entrar.'}
@@ -2617,15 +2622,20 @@ $('cSave').onclick=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c
  st.cfg=n;$('dCfg').close();draw()};
 
 /* ---------- histórico ---------- */
+const openB=new Set();
+function detail(b){
+ const L=b.d||[...new Map(b.o.flatMap(x=>(x.frs||x.fr).split(', ').map(f=>[x.id+f,x.t]))).entries()],k=st.cfg.frLen,day=t=>new Date(t).toDateString();
+ return`<table><thead><tr><th>ID</th><th>Etiqueta</th><th>Hora</th></tr></thead><tbody>${L.map(([f,t])=>`<tr><td>${esc(shown(f.slice(0,f.length-k)))}</td><td>${esc(f)}</td><td>${t?(day(t)===day(b.t)?'':new Date(t).toLocaleDateString('pt-BR')+' ')+new Date(t).toLocaleTimeString('pt-BR'):'sem hora'}</td></tr>`).join('')}</tbody></table>`}
 function hist(){
  const q=$('hFind').value.trim().toLowerCase(),L=all().filter(b=>!q||[b.b,b.c,...b.o.flatMap(x=>[shown(x.id),x.bys,...(x.frs||x.fr).split(', ').map(f=>x.id+f)])].some(v=>String(v||'').toLowerCase().includes(q)));
- $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;return`<div class="h"><div><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta':'etiquetas'}.</span></div><div><button data-p="${esc(b.b||b.t)}">Reimprimir</button> <button data-c="${esc(b.b||b.t)}">Baixar CSV</button></div></div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
+ $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;const id=esc(b.b||b.t),op=openB.has(String(b.b||b.t));return`<div class="h"><button class="hb" data-o="${id}" aria-expanded="${op}"><span><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta impressa':'etiquetas impressas'}.</span></span></button><div><button data-p="${id}">Reimprimir</button> <button data-c="${id}">Baixar CSV</button></div>${op?`<div class="det">${detail(b)}</div>`:''}</div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
  if(L.length>100)$('hist').insertAdjacentHTML('beforeend','<p class="note">Mostrando as 100 mais recentes. Use a busca para achar as outras.</p>')}
-$('bHist').onclick=async()=>{$('hFind').value='';hist();$('dHist').showModal();const N=t=>$('hNote').textContent=t;
+$('bHist').onclick=async()=>{$('hFind').value='';openB.clear();hist();$('dHist').showModal();const N=t=>$('hNote').textContent=t;
  if(!st.db.ses){N('Entre para ver as bateladas da planilha.');return}
  N('Buscando na planilha...');try{await pull();N('Lista atualizada com a planilha.')}catch(e){N('Lista não atualizada. '+e.message)}hist();dbDraw()};
 $('hClose').onclick=()=>$('dHist').close();$('hFind').oninput=hist;
-$('hist').addEventListener('click',e=>{const d=e.target.dataset,b=all().find(x=>String(x.b||x.t)===(d.p??d.c));if(!b)return;
+$('hist').addEventListener('click',e=>{const hb=e.target.closest('[data-o]');if(hb){const k=hb.dataset.o;openB.has(k)?openB.delete(k):openB.add(k);hist();[...$('hist').querySelectorAll('[data-o]')].find(x=>x.dataset.o===k)?.focus();return}
+ const d=e.target.dataset,b=all().find(x=>String(x.b||x.t)===(d.p??d.c));if(!b)return;
  if(d.p!==undefined){const p=problem(b.o);$('dHist').close();if(p&&p!=='warn')say(p,'bad');else printLabels(b.o);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBatelada;Fechada por;ID;Etiqueta;Bipado por;Bipado em\r\n'+b.o.map(x=>[b.b||'',b.c||'',shown(x.id),(x.frs||x.fr).split(', ').map(f=>x.id+f).join(', '),x.bys||'',stamp(x.t)].map(v=>'"'+String(v).replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download=`batelada_${b.b||b.t}.csv`;a.click()});
 draw();$(st.who?'scan':'who').focus();
