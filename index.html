@@ -66,8 +66,9 @@ h3{font-size:16px;margin:18px 0 0}
 .hb{flex:1 1 260px;min-height:0;padding:8px;border:0;background:none;text-align:left;display:flex;gap:10px;align-items:center}
 .hb::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--main);border-bottom:2px solid var(--main);transform:rotate(-45deg);transition:transform .15s}
 .hb[aria-expanded=true]::before{transform:rotate(45deg)}
-.det{flex:1 0 100%;background:var(--soft);border-radius:12px;padding:4px 14px;max-height:320px;overflow:auto}
-.det td{font-variant-numeric:tabular-nums}.det th{position:sticky;top:-4px;background:var(--soft)}
+#dHist{width:min(860px,94vw)}
+.det{flex:1 0 100%;background:var(--soft);border-radius:12px;padding:12px 14px}.dt{max-height:320px;overflow:auto}.det .bar{margin:0 0 6px}.det .note{margin:0 0 6px}.det .err{color:var(--acc);font-weight:600}.det .num{background:#fff}
+.det td{font-variant-numeric:tabular-nums}.det th{position:sticky;top:0;z-index:1;background:var(--soft)}
 .lock{display:inline-block;padding:1px 8px;border-radius:20px;background:var(--soft);color:var(--main);font-size:13px;font-weight:600}
 .mets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mets span{display:inline-flex;align-items:center;gap:4px;padding-left:14px;border:1px solid var(--line);border-radius:22px;background:var(--soft);font-weight:600}.mets button{border:0;background:none;padding:0 12px;min-height:40px;border-radius:22px;font-size:20px;line-height:1}
 .addm{display:flex;gap:8px;align-items:end}.addm .fld{flex:1;margin:0}
@@ -2637,20 +2638,43 @@ $('cSave').onclick=()=>{const n={...st.cfg};for(const[k,t,a,b]of F){const e=$('c
 
 /* ---------- histórico ---------- */
 const openB=new Set();
+const keyB=b=>String(b.b||b.t),selB=new Map();let codeB='bar';
+/* cada linha de reimpressão é um ID em um método, com todas as etiquetas lidas dele */
+function groups(b){
+ const k=st.cfg.frLen,L=b.d||[...new Map(b.o.flatMap(x=>(x.frs||x.fr).split(', ').map(f=>[x.id+f,[x.id+f,x.t,x.m]]))).values()],G=new Map();
+ for(const x of b.o){const y=x.id+'|'+(x.m||'');if(!G.has(y))G.set(y,{y,x,q:0,l:[]});G.get(y).q++}
+ for(const[f,t,m]of L){const g=G.get(f.slice(0,f.length-k)+'|'+(m||''));if(g)g.l.push([f,t])}
+ return[...G.values()].filter(g=>g.l.length)}
+const pick=b=>{const S=selB.get(keyB(b))||new Map();return groups(b).flatMap(g=>{const c=S.get(g.y);return c&&c.on?Array(c.q).fill(g.x):[]})};
+const withCode=(c,f)=>{const a=st.cfg.code;st.cfg.code=c;try{return f()}finally{st.cfg.code=a}};
+function sumB(b){
+ const o=pick(b),n=o.length,c=st.cfg,p=n?withCode(codeB,()=>problem(o)):'',per=c.paper==='a4'?0:c.cols,z=per&&n%per?per-n%per:0;
+ return{n,p,t:!n?'Marque os IDs que quer reimprimir.':p&&p!=='warn'?p:(p==='warn'?'Código muito fino para esta etiqueta: teste a leitura ou use QR Code. ':'')+(z?`A fileira tem ${per} etiquetas: ${z===1?'1 vai':z+' vão'} sair em branco.`:'')}}
+function sumDraw(el,b){const s=sumB(b),bt=el.querySelector('[data-p]'),t=el.querySelector('.st');bt.disabled=!s.n||(s.p&&s.p!=='warn');bt.textContent=s.n?`Reimprimir ${s.n} ${s.n===1?'etiqueta':'etiquetas'}`:'Reimprimir';t.textContent=s.t;t.classList.toggle('err',!!s.p);
+ const G=groups(b),S=selB.get(keyB(b))||new Map(),on=G.filter(g=>S.get(g.y)?.on).length,a=el.querySelector('[data-all]');a.checked=on===G.length;a.indeterminate=on>0&&on<G.length}
 function detail(b){
- const L=b.d||[...new Map(b.o.flatMap(x=>(x.frs||x.fr).split(', ').map(f=>[x.id+f,[x.id+f,x.t,x.m]]))).values()],k=st.cfg.frLen,day=t=>new Date(t).toDateString();
- return`<table><thead><tr><th>ID</th><th>Etiqueta</th><th>Método</th><th>Hora</th></tr></thead><tbody>${L.map(([f,t,m])=>`<tr><td>${esc(shown(f.slice(0,f.length-k)))}</td><td>${esc(f)}</td><td>${esc(m||'não informado')}</td><td>${t?(day(t)===day(b.t)?'':new Date(t).toLocaleDateString('pt-BR')+' ')+new Date(t).toLocaleTimeString('pt-BR'):'sem hora'}</td></tr>`).join('')}</tbody></table>`}
+ const S=selB.get(keyB(b))||new Map(),day=t=>new Date(t).toDateString(),hr=t=>t?(day(t)===day(b.t)?'':new Date(t).toLocaleDateString('pt-BR')+' ')+new Date(t).toLocaleTimeString('pt-BR'):'sem hora';
+ return`<div class="bar"><div class="seg"><button data-k="bar" aria-pressed="${codeB==='bar'}">Código de barras</button><button data-k="qr" aria-pressed="${codeB==='qr'}">QR Code</button></div><button class="pri" data-p></button></div><p class="note st" role="status"></p><div class="dt"><table><thead><tr><th><input type="checkbox" data-all aria-label="Marcar todos os IDs"></th><th>ID</th><th>Etiqueta</th><th>Método</th><th>Hora</th><th>Cópias</th></tr></thead><tbody>${groups(b).map(g=>{const c=S.get(g.y)||{on:false,q:g.q},n=g.l.length,rs=n>1?` rowspan="${n}"`:'';return g.l.map(([f,t],i)=>`<tr>${i?'':`<td${rs}><input type="checkbox" data-y="${esc(g.y)}" aria-label="Reimprimir ${esc(shown(g.x.id))}" ${c.on?'checked':''}></td><td${rs}><b>${esc(shown(g.x.id))}</b></td>`}<td>${esc(f)}</td>${i?'':`<td${rs}>${esc(g.x.m||'não informado')}</td>`}<td>${hr(t)}</td>${i?'':`<td${rs}><input class="num" data-q="${esc(g.y)}" inputmode="numeric" maxlength="2" aria-label="Cópias de ${esc(shown(g.x.id))}" value="${c.q}"></td>`}</tr>`).join('')}).join('')}</tbody></table></div>`}
 function hist(){
  const q=$('hFind').value.trim().toLowerCase(),L=all().filter(b=>!q||[b.b,b.c,...b.o.flatMap(x=>[shown(x.id),x.bys,x.m,...(x.frs||x.fr).split(', ').map(f=>x.id+f)])].some(v=>String(v||'').toLowerCase().includes(q)));
- $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;const id=esc(b.b||b.t),op=openB.has(String(b.b||b.t));return`<div class="h"><button class="hb" data-o="${id}" aria-expanded="${op}"><span><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${esc([...new Set(b.o.map(x=>x.m).filter(Boolean))].join(', ')).replace(/(.)$/,'$1. ')}${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta impressa':'etiquetas impressas'}.</span></span></button><div><button data-p="${id}">Reimprimir</button> <button data-c="${id}">Baixar CSV</button></div>${op?`<div class="det">${detail(b)}</div>`:''}</div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
+ $('hist').innerHTML=L.slice(0,100).map(b=>{const n=new Set(b.o.map(x=>x.id)).size;const id=esc(b.b||b.t),op=openB.has(String(b.b||b.t));return`<div class="h"><button class="hb" data-o="${id}" aria-expanded="${op}"><span><b>${esc(b.b||fmt(b.t))}</b> <span class="lock">Fechada</span><br><span class="note">${fmt(b.t)}${b.c?', por '+esc(b.c):''}. ${esc([...new Set(b.o.map(x=>x.m).filter(Boolean))].join(', ')).replace(/(.)$/,'$1. ')}${n} ${n===1?'amostra':'amostras'}, ${b.o.length} ${b.o.length===1?'etiqueta impressa':'etiquetas impressas'}.</span></span></button><div><button data-r="${id}">Reimprimir</button> <button data-c="${id}">Baixar CSV</button></div>${op?`<div class="det" data-d="${id}">${detail(b)}</div>`:''}</div>`}).join('')||'<p>Nenhuma batelada encontrada.</p>';
+ $('hist').querySelectorAll('.det').forEach(el=>sumDraw(el,L.find(b=>keyB(b)===el.dataset.d)));
  if(L.length>100)$('hist').insertAdjacentHTML('beforeend','<p class="note">Mostrando as 100 mais recentes. Use a busca para achar as outras.</p>')}
-$('bHist').onclick=async()=>{$('hFind').value='';openB.clear();hist();$('dHist').showModal();const N=t=>$('hNote').textContent=t;
+$('bHist').onclick=async()=>{$('hFind').value='';openB.clear();selB.clear();codeB=st.cfg.code;hist();$('dHist').showModal();const N=t=>$('hNote').textContent=t;
  if(!st.db.ses){N('Entre para ver as bateladas da planilha.');return}
  N('Buscando na planilha...');try{await pull();N('Lista atualizada com a planilha.')}catch(e){N('Lista não atualizada. '+e.message)}hist();dbDraw()};
 $('hClose').onclick=()=>$('dHist').close();$('hFind').oninput=hist;
-$('hist').addEventListener('click',e=>{const hb=e.target.closest('[data-o]');if(hb){const k=hb.dataset.o;openB.has(k)?openB.delete(k):openB.add(k);hist();[...$('hist').querySelectorAll('[data-o]')].find(x=>x.dataset.o===k)?.focus();return}
- const d=e.target.dataset,b=all().find(x=>String(x.b||x.t)===(d.p??d.c));if(!b)return;
- if(d.p!==undefined){const p=problem(b.o);$('dHist').close();if(p&&p!=='warn')say(p,'bad');else printLabels(b.o);return}
+const batch=k=>all().find(b=>keyB(b)===k),state=(b,g)=>{const k=keyB(b);if(!selB.has(k))selB.set(k,new Map());const S=selB.get(k);if(!S.has(g.y))S.set(g.y,{on:false,q:g.q});return S.get(g.y)};
+$('hist').addEventListener('change',e=>{const el=e.target.closest('.det');if(!el)return;const b=batch(el.dataset.d),d=e.target.dataset,G=groups(b);
+ if('all'in d){G.forEach(g=>state(b,g).on=e.target.checked);el.querySelectorAll('[data-y]').forEach(x=>x.checked=e.target.checked)}
+ else if(d.y!==undefined)state(b,G.find(g=>g.y===d.y)).on=e.target.checked;
+ else if(d.q!==undefined){const c=state(b,G.find(g=>g.y===d.q)),v=Number(e.target.value);if(Number.isInteger(v)&&v>0&&v<100){c.q=v;c.on=true;[...el.querySelectorAll('[data-y]')].find(x=>x.dataset.y===d.q).checked=true}else e.target.value=c.q}
+ sumDraw(el,b)});
+$('hist').addEventListener('click',e=>{const hb=e.target.closest('[data-o],[data-r]');if(hb){const k=hb.dataset.o??hb.dataset.r;hb.dataset.r===undefined&&openB.has(k)?openB.delete(k):openB.add(k);hist();[...$('hist').querySelectorAll('[data-o]')].find(x=>x.dataset.o===k)?.focus();return}
+ const d=e.target.dataset,el=e.target.closest('.det');
+ if(d.k){codeB=d.k;$('hist').querySelectorAll('.det').forEach(x=>{x.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===codeB));sumDraw(x,batch(x.dataset.d))});return}
+ if('p'in d){const o=pick(batch(el.dataset.d));if(o.length)withCode(codeB,()=>printLabels(o));return}
+ const b=d.c!==undefined&&batch(d.c);if(!b)return;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBatelada;Fechada por;ID;Etiqueta;Método;Bipado por;Bipado em\r\n'+b.o.map(x=>[b.b||'',b.c||'',shown(x.id),(x.frs||x.fr).split(', ').map(f=>x.id+f).join(', '),x.m||'',x.bys||'',stamp(x.t)].map(v=>'"'+String(v).replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download=`batelada_${b.b||b.t}.csv`;a.click()});
 draw();$(st.who?'scan':'who').focus();
 if(st.db.ses)pull().catch(e=>say(e.message,'bad')).finally(draw);
